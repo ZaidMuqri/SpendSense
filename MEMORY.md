@@ -1,0 +1,2 @@
+- [Project Overview](memory/project-overview.md) — SpendSense spec summary, brand palette, module list
+- [Design System](memory/design-system.md) — Brand palette and design system decisions

@@ -1,0 +1,300 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model
+// ===============================================================
+//
+// Collection: transactions
+// Fields:
+//   - userId: string (required, immutable, == request.auth.uid)
+//   - description: string (required, 1..200 chars)
+//   - amount: number (required, > 0)
+//   - currency: string (optional, 1..10 chars)
+//   - type: string (required, 'income' | 'expense')
+//   - category: string (required, 1..80 chars)
+//   - date: string (required, YYYY-MM-DD)
+//   - paymentMethod: string (required, 1..50 chars)
+//   - notes: string (optional, 0..500 chars)
+//   - createdAt: timestamp (required, immutable)
+//   - updatedAt: timestamp (required)
+//
+// Collection: budgets
+// Fields:
+//   - userId: string (required, immutable, == request.auth.uid)
+//   - name: string (required, 1..120 chars)
+//   - amount: number (required, > 0)
+//   - currency: string (optional, 1..10 chars)
+//   - category: string (required, 1..80 chars)
+//   - period: string (required, 'monthly' | 'weekly' | 'yearly')
+//   - spent: number (optional, >= 0)
+//   - createdAt: timestamp (required, immutable)
+//   - updatedAt: timestamp (required)
+//
+// Collection: savingsGoals
+// Fields:
+//   - userId: string (required, immutable, == request.auth.uid)
+//   - name: string (required, 1..120 chars)
+//   - targetAmount: number (required, > 0)
+//   - currentAmount: number (required, >= 0)
+//   - targetDate: string | null (optional, YYYY-MM-DD or null)
+//   - status: string (optional, 'active' | 'completed' | 'paused')
+//   - createdAt: timestamp (required, immutable)
+//   - updatedAt: timestamp (required)
+//
+// Collection: notifications
+// Fields:
+//   - userId: string (required, immutable, == request.auth.uid)
+//   - title: string (required, 1..160 chars)
+//   - body: string (required, 1..500 chars)
+//   - type: string (required, 1..50 chars)
+//   - read: bool (required)
+//   - category: string (optional, 0..80 chars)
+//   - budgetId: string (optional, 0..120 chars)
+//   - createdAt: timestamp (required, immutable)
+//
+// Collection: categories
+// Fields:
+//   - userId: string (required, immutable, == request.auth.uid)
+//   - name: string (required, 1..80 chars)
+//   - type: string (required, 'income' | 'expense')
+//   - isDefault: bool (optional)
+//   - createdAt: timestamp (required, immutable)
+//   - updatedAt: timestamp (required)
+//
+// Collection: users/{userId}
+// Fields:
+//   - userId: string (required, immutable, == userId)
+//   - displayName: string (optional, 0..100 chars)
+//   - email: string (required, valid email)
+//   - currency: string (optional, 1..10 chars)
+//   - createdAt: timestamp (required, immutable)
+//   - updatedAt: timestamp (optional)
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper Functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isDocOwner() {
+      return isAuthenticated() && request.auth.uid == resource.data.userId;
+    }
+
+    function userIdMatchesAuth() {
+      return isAuthenticated() && request.resource.data.userId == request.auth.uid;
+    }
+
+    function userIdNotModified() {
+      return request.resource.data.userId == resource.data.userId;
+    }
+
+    function createdAtImmutable() {
+      return !('createdAt' in resource.data) ||
+             request.resource.data.createdAt == resource.data.createdAt;
+    }
+
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    function isValidString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isOptionalString(field, minLen, maxLen) {
+      return !(field in request.resource.data) ||
+             isValidString(request.resource.data[field], minLen, maxLen);
+    }
+
+    function isPositiveNumber(val) {
+      return (val is int || val is float) && val > 0;
+    }
+
+    function isNonNegativeNumber(val) {
+      return (val is int || val is float) && val >= 0;
+    }
+
+    function isValidIsoDate(val) {
+      return val is string && val.matches('^\\d{4}-\\d{2}-\\d{2}$');
+    }
+
+    function isValidEmail(email) {
+      return email is string &&
+             email.size() <= 254 &&
+             email.matches('^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$');
+    }
+
+    // Domain Validators
+    function isValidTransaction(data) {
+      return hasOnlyAllowedFields([
+               'userId', 'description', 'amount', 'currency', 'type',
+               'category', 'date', 'paymentMethod', 'notes', 'createdAt', 'updatedAt'
+             ]) &&
+             hasRequiredFields([
+               'userId', 'description', 'amount', 'type',
+               'category', 'date', 'paymentMethod', 'createdAt', 'updatedAt'
+             ]) &&
+             isValidString(data.userId, 1, 128) &&
+             isValidString(data.description, 1, 200) &&
+             isPositiveNumber(data.amount) &&
+             isOptionalString('currency', 1, 10) &&
+             data.type in ['income', 'expense'] &&
+             isValidString(data.category, 1, 80) &&
+             isValidIsoDate(data.date) &&
+             isValidString(data.paymentMethod, 1, 50) &&
+             isOptionalString('notes', 0, 500) &&
+             data.createdAt is timestamp &&
+             data.updatedAt is timestamp;
+    }
+
+    function isValidBudget(data) {
+      return hasOnlyAllowedFields([
+               'userId', 'name', 'amount', 'currency', 'category',
+               'period', 'spent', 'createdAt', 'updatedAt'
+             ]) &&
+             hasRequiredFields([
+               'userId', 'name', 'amount', 'category', 'period', 'createdAt', 'updatedAt'
+             ]) &&
+             isValidString(data.userId, 1, 128) &&
+             isValidString(data.name, 1, 120) &&
+             isPositiveNumber(data.amount) &&
+             isOptionalString('currency', 1, 10) &&
+             isValidString(data.category, 1, 80) &&
+             data.period in ['monthly', 'weekly', 'yearly'] &&
+             (!('spent' in data) || isNonNegativeNumber(data.spent)) &&
+             data.createdAt is timestamp &&
+             data.updatedAt is timestamp;
+    }
+
+    function isValidGoal(data) {
+      return hasOnlyAllowedFields([
+               'userId', 'name', 'targetAmount', 'currentAmount',
+               'targetDate', 'status', 'createdAt', 'updatedAt'
+             ]) &&
+             hasRequiredFields([
+               'userId', 'name', 'targetAmount', 'currentAmount', 'createdAt', 'updatedAt'
+             ]) &&
+             isValidString(data.userId, 1, 128) &&
+             isValidString(data.name, 1, 120) &&
+             isPositiveNumber(data.targetAmount) &&
+             isNonNegativeNumber(data.currentAmount) &&
+             (!('targetDate' in data) || data.targetDate == null || isValidIsoDate(data.targetDate)) &&
+             (!('status' in data) || data.status in ['active', 'completed', 'paused']) &&
+             data.createdAt is timestamp &&
+             data.updatedAt is timestamp;
+    }
+
+    function isValidNotification(data) {
+      return hasOnlyAllowedFields([
+               'userId', 'title', 'body', 'type', 'read',
+               'category', 'budgetId', 'createdAt'
+             ]) &&
+             hasRequiredFields(['userId', 'title', 'body', 'type', 'read', 'createdAt']) &&
+             isValidString(data.userId, 1, 128) &&
+             isValidString(data.title, 1, 160) &&
+             isValidString(data.body, 1, 500) &&
+             isValidString(data.type, 1, 50) &&
+             data.read is bool &&
+             isOptionalString('category', 0, 80) &&
+             isOptionalString('budgetId', 0, 120) &&
+             data.createdAt is timestamp;
+    }
+
+    function isValidCategory(data) {
+      return hasOnlyAllowedFields([
+               'userId', 'name', 'type', 'isDefault', 'createdAt', 'updatedAt'
+             ]) &&
+             hasRequiredFields(['userId', 'name', 'type', 'createdAt', 'updatedAt']) &&
+             isValidString(data.userId, 1, 128) &&
+             isValidString(data.name, 1, 80) &&
+             data.type in ['income', 'expense'] &&
+             (!('isDefault' in data) || data.isDefault is bool) &&
+             data.createdAt is timestamp &&
+             data.updatedAt is timestamp;
+    }
+
+    function isValidUserProfile(data, userId) {
+      return hasOnlyAllowedFields([
+               'userId', 'displayName', 'email', 'currency', 'createdAt', 'updatedAt'
+             ]) &&
+             hasRequiredFields(['userId', 'email', 'createdAt']) &&
+             data.userId == userId &&
+             isOptionalString('displayName', 0, 100) &&
+             isValidEmail(data.email) &&
+             isOptionalString('currency', 1, 10) &&
+             data.createdAt is timestamp &&
+             (!('updatedAt' in data) || data.updatedAt is timestamp);
+    }
+
+    // Transactions
+    match /transactions/{transactionId} {
+      allow read: if isDocOwner();
+      allow create: if userIdMatchesAuth() && isValidTransaction(request.resource.data);
+      allow update: if isDocOwner() && userIdNotModified() && createdAtImmutable() &&
+                      isValidTransaction(request.resource.data);
+      allow delete: if isDocOwner();
+    }
+
+    // Budgets
+    match /budgets/{budgetId} {
+      allow read: if isDocOwner();
+      allow create: if userIdMatchesAuth() && isValidBudget(request.resource.data);
+      allow update: if isDocOwner() && userIdNotModified() && createdAtImmutable() &&
+                      isValidBudget(request.resource.data);
+      allow delete: if isDocOwner();
+    }
+
+    // Savings Goals
+    match /savingsGoals/{goalId} {
+      allow read: if isDocOwner();
+      allow create: if userIdMatchesAuth() && isValidGoal(request.resource.data);
+      allow update: if isDocOwner() && userIdNotModified() && createdAtImmutable() &&
+                      isValidGoal(request.resource.data);
+      allow delete: if isDocOwner();
+    }
+
+    // Notifications
+    match /notifications/{notificationId} {
+      allow read: if isDocOwner();
+      allow create: if userIdMatchesAuth() && isValidNotification(request.resource.data);
+      allow update: if isDocOwner() && userIdNotModified() && createdAtImmutable() &&
+                      isValidNotification(request.resource.data);
+      allow delete: if isDocOwner();
+    }
+
+    // Categories
+    match /categories/{categoryId} {
+      allow read: if isDocOwner();
+      allow create: if userIdMatchesAuth() && isValidCategory(request.resource.data);
+      allow update: if isDocOwner() && userIdNotModified() && createdAtImmutable() &&
+                      isValidCategory(request.resource.data);
+      allow delete: if isDocOwner();
+    }
+
+    // User Profiles
+    match /users/{userId} {
+      allow read: if isOwner(userId);
+      allow create: if isOwner(userId) && isValidUserProfile(request.resource.data, userId);
+      allow update: if isOwner(userId) && createdAtImmutable() &&
+                      isValidUserProfile(request.resource.data, userId);
+      allow delete: if isOwner(userId);
+    }
+
+    // Default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
