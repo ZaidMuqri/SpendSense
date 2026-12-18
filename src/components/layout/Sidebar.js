@@ -56,7 +56,7 @@ function SidebarNavContent({ user, onLogout, onNavigate }) {
   return (
     <div className="flex h-full min-h-0 flex-col bg-[var(--surface-secondary)] text-[var(--ink)]">
       {/* Brand */}
-      <div className="flex h-16 shrink-0 items-center justify-between border-b border-var(--line) px-5">
+      <div className="flex h-16 shrink-0 items-center justify-between  px-5">
         <BrandMark href="/dashboard" size="md" />
       </div>
 
@@ -71,7 +71,7 @@ function SidebarNavContent({ user, onLogout, onNavigate }) {
               {group}
             </h2>
 
-            <ul className="space-y-0.5">
+            <ul className="space-y-1">
               {items.map((item) => {
                 const Icon = ICON_MAP[item.icon];
 
@@ -117,7 +117,7 @@ function SidebarNavContent({ user, onLogout, onNavigate }) {
       </nav>
 
       {/* Fixed bottom user section */}
-      <div className="shrink-0 border-t border-var(--line) bg-[var(--surface)] p-3.5 space-y-2">
+      <div className="shrink-0 -t bg-[var(--surface)] p-3.5 space-y-2">
         <Link
           href="/settings/profile"
           onClick={onNavigate}
@@ -182,7 +182,7 @@ export function Sidebar({ user, onLogout, mobileOpen, onMobileClose }) {
   return (
     <>
       {/* Desktop fixed sidebar */}
-      <aside className="fixed inset-y-0 left-0 z-40 hidden h-dvh w-64 flex-col overflow-hidden border-r border-var(--line) bg-[var(--surface)] lg:flex">
+      <aside className="fixed inset-y-0 left-0 z-40 hidden h-dvh w-64 flex-col overflow-hidden bg-[var(--surface)] lg:flex rounded-e-2xl shadow-xl">
         <SidebarNavContent user={user} onLogout={onLogout} />
       </aside>
 
@@ -193,9 +193,9 @@ export function Sidebar({ user, onLogout, mobileOpen, onMobileClose }) {
         onClick={(e) => {
           if (e.target === dialogRef.current) onMobileClose?.();
         }}
-        className="spendsense-drawer lg:hidden"
+        className="spendsense-drawer m-0 p-0 bg-transparent lg:hidden"
       >
-        <div className="relative flex h-dvh w-[min(19rem,84vw)] flex-col overflow-hidden border-r border-var(--line) bg-[var(--surface)] shadow-2xl">
+        <div className="relative flex h-dvh w-[min(19rem,84vw)] flex-col overflow-hidden bg-[var(--surface)] shadow-2xl rounded-e-2xl">
           <button
             type="button"
             onClick={onMobileClose}

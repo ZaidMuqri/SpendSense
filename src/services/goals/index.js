@@ -12,6 +12,7 @@ import {
   getDoc,
 } from "firebase/firestore";
 import { assertFirestoreReady, runFirestoreOp } from "@/lib/firebase/firestoreUtils";
+import { transactionService } from "@/services/transactions";
 
 const COLLECTION = "savingsGoals";
 
@@ -42,6 +43,25 @@ export const goalService = {
     const docRef = await runFirestoreOp(addDoc(collection(db, COLLECTION), data), {
       label: "Create savings goal",
     });
+
+    if (currentAmount > 0) {
+      try {
+        await transactionService.create({
+          userId: goalData.userId,
+          description: `Savings Goal Contribution: ${data.name}`,
+          amount: currentAmount,
+          currency: goalData.currency || "INR",
+          type: "expense",
+          category: "Personal Care",
+          date: new Date().toISOString().slice(0, 10),
+          paymentMethod: "Bank Transfer",
+          notes: `Automatic deduction for savings goal "${data.name}"`,
+        });
+      } catch (err) {
+        console.error("Failed to record contribution transaction:", err);
+      }
+    }
+
     return { id: docRef.id, ...data };
   },
 
@@ -163,6 +183,23 @@ export const goalService = {
       }),
       { label: "Add goal contribution" }
     );
+
+    try {
+      await transactionService.create({
+        userId: goal.userId,
+        description: `Savings Goal Contribution: ${goal.name}`,
+        amount: contribution,
+        currency: goal.currency || "INR",
+        type: "expense",
+        category: "Personal Care",
+        date: new Date().toISOString().slice(0, 10),
+        paymentMethod: "Bank Transfer",
+        notes: `Automatic deduction for savings goal "${goal.name}"`,
+      });
+    } catch (err) {
+      console.error("Failed to record contribution transaction:", err);
+    }
+
     return { id, currentAmount: newCurrent, status };
   },
 };

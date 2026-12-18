@@ -75,7 +75,7 @@ export function Header({ title, onMenuOpen, onAddTransaction }) {
   });
 
   return (
-    <header className="sticky top-0 z-20 flex h-16 items-center justify-between gap-4 border-b border-var(--line) bg-var(--surface) text-var(--ink) px-4 lg:px-8">
+    <header className="sticky top-0 z-20 flex h-16 items-center justify-between gap-4 bg-var(--surface) text-var(--ink) px-4 lg:px-8">
       <div className="flex items-center gap-3 min-w-0">
         <button
           type="button"
