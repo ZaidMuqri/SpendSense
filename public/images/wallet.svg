@@ -1,0 +1,12 @@
+<svg width="600" height="600" viewBox="0 0 600 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="wallet-grad" x1="100" y1="100" x2="500" y2="500" gradientUnits="userSpaceUnits">
+      <stop stop-color="#739bc8" />
+      <stop offset="1" stop-color="#4d7aa8" />
+    </linearGradient>
+  </defs>
+  <rect x="150" y="200" width="300" height="200" rx="40" fill="url(#wallet-grad)" />
+  <rect x="150" y="200" width="300" height="60" rx="40" fill="#4d7aa8" />
+  <circle cx="380" cy="230" r="15" fill="#ffe0a7" />
+  <path d="M370 230h20m-10-10v20" stroke="#8c5d2e" stroke-width="4" stroke-linecap="round" />
+</svg>

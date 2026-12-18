@@ -89,10 +89,10 @@ function SidebarNavContent({ user, onLogout, onNavigate }) {
                       onClick={onNavigate}
                       aria-current={active ? "page" : undefined}
                       className={cn(
-                        "flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors",
+                        "group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors",
                         active
-                          ? "bg-[var(--surface)] text-[var(--blue-dark)] shadow-[inset_0_0_0_1px_rgba(85,127,174,0.12)]"
-                          : "text-[var(--muted)] hover:bg-[var(--blue-dark)] hover:text-[var(--ink)]"
+                          ? "bg-[var(--blue-dark)] text-white shadow-[inset_0_0_0_1px_rgba(85,127,174,0.12)]"
+                          : "text-[var(--muted)] hover:bg-[var(--blue-dark)] hover:text-white"
                       )}
                     >
                       {Icon && (
@@ -100,8 +100,8 @@ function SidebarNavContent({ user, onLogout, onNavigate }) {
                           className={cn(
                             "h-4 w-4 shrink-0",
                             active
-                              ? "text-[var(--blue-dark)]"
-                              : "text-[var(--muted)]"
+                              ? "text-white"
+                              : "text-[var(--muted)] group-hover:text-white"
                           )}
                         />
                       )}

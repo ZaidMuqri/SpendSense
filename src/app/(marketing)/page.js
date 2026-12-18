@@ -63,7 +63,7 @@ export default function LandingPage() {
               <div className="mt-10 flex flex-wrap items-center gap-4">
                 <Link
                   href="/register"
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[var(--blue-dark)] px-5 py-2 text-sm font-medium text-white shadow-sm hover:bg-[var(--blue-dark)] transition-colors"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-[var(--blue-dark)] px-8 py-3.5 text-sm font-semibold text-white shadow-sm hover:scale-[1.02] hover:bg-[var(--blue-dark)] active:scale-[0.98] transition-all duration-200"
                 >
                   Get started
                   <ArrowRight className="h-4 w-4" />
@@ -74,7 +74,7 @@ export default function LandingPage() {
                     e.preventDefault();
                     document.getElementById('preview')?.scrollIntoView({ behavior: 'smooth' });
                   }}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[var(--line)] bg-white px-8 py-4 text-sm font-semibold text-[var(--ink)] hover:bg-[var(--surface)] hover:border-[var(--muted)] transition-all duration-200"
+                  className="inline-flex items-center justify-center gap-2 rounded-full border border-[var(--line)] bg-white px-8 py-3.5 text-sm font-semibold text-[var(--ink)] shadow-sm hover:bg-[var(--background)] hover:scale-[1.02] active:scale-[0.98] transition-all duration-200"
                 >
                   Explore the demo
                 </Link>
