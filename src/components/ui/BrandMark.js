@@ -15,7 +15,7 @@ export function BrandMark({ href = "/", size = "md", showWordmark = true, classN
     <span className={cn("inline-flex items-center gap-2.5", className)}>
       <span
         className={cn(
-          "inline-flex items-center justify-center bg-[#18664E] text-white shadow-sm shrink-0",
+          "inline-flex items-center justify-center bg-[var(--blue-dark)] text-white shadow-sm shrink-0",
           s.box
         )}
       >
@@ -35,7 +35,7 @@ export function BrandMark({ href = "/", size = "md", showWordmark = true, classN
         </svg>
       </span>
       {showWordmark && (
-        <span className={cn("font-semibold tracking-tight text-[#16241F]", s.text)}>
+        <span className={cn("font-semibold tracking-tight text-[var(--ink)]", s.text)}>
           SpendSense
         </span>
       )}
@@ -44,7 +44,7 @@ export function BrandMark({ href = "/", size = "md", showWordmark = true, classN
 
   if (href) {
     return (
-      <Link href={href} className="inline-flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#18664E] rounded-lg">
+      <Link href={href} className="inline-flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--blue-dark)] rounded-lg">
         {content}
       </Link>
     );

@@ -139,13 +139,13 @@ export default function ReportsPage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#3D876E]">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--blue-dark)]">
             Statements
           </p>
-          <h2 className="mt-1 font-serif-display text-3xl font-normal text-[#16241F]">
+          <h2 className="mt-1 font-serif-display text-3xl font-normal text-[var(--ink)]">
             Reports
           </h2>
-          <p className="mt-1 text-sm text-[#5A6B63]">
+          <p className="mt-1 text-sm text-[var(--muted)]">
             Filter by period and export your statement as CSV, PDF, or print.
           </p>
         </div>
@@ -170,28 +170,28 @@ export default function ReportsPage() {
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Card>
           <CardContent className="p-5">
-            <p className="text-xs font-medium text-[#5A6B63]">Total Income</p>
-            <p className="mt-2 text-xl font-semibold tabular-nums text-[#18664E]">
+            <p className="text-xs font-medium text-[var(--muted)]">Total Income</p>
+            <p className="mt-2 text-xl font-semibold tabular-nums text-[var(--blue-dark)]">
               {report ? formatCurrency(report.totalIncome, currency) : formatCurrency(0, currency)}
             </p>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="p-5">
-            <p className="text-xs font-medium text-[#5A6B63]">Total Expenses</p>
-            <p className="mt-2 text-xl font-semibold tabular-nums text-[#B36E5F]">
+            <p className="text-xs font-medium text-[var(--muted)]">Total Expenses</p>
+            <p className="mt-2 text-xl font-semibold tabular-nums text-[var(--coral)]">
               {report ? formatCurrency(report.totalExpenses, currency) : formatCurrency(0, currency)}
             </p>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="p-5">
-            <p className="text-xs font-medium text-[#5A6B63]">Net Savings</p>
+            <p className="text-xs font-medium text-[var(--muted)]">Net Savings</p>
             <p
               className={`mt-2 text-xl font-semibold tabular-nums ${
                 report && report.netSavings < 0
-                  ? "text-[#B36E5F]"
-                  : "text-[#18664E]"
+                  ? "text-[var(--coral)]"
+                  : "text-[var(--blue-dark)]"
               }`}
             >
               {report ? formatCurrency(report.netSavings, currency) : formatCurrency(0, currency)}
@@ -200,8 +200,8 @@ export default function ReportsPage() {
         </Card>
         <Card>
           <CardContent className="p-5">
-            <p className="text-xs font-medium text-[#5A6B63]">Transactions</p>
-            <p className="mt-2 text-xl font-semibold tabular-nums text-[#16241F]">
+            <p className="text-xs font-medium text-[var(--muted)]">Transactions</p>
+            <p className="mt-2 text-xl font-semibold tabular-nums text-[var(--ink)]">
               {report ? report.transactionCount : 0}
             </p>
           </CardContent>
@@ -235,7 +235,7 @@ export default function ReportsPage() {
       </Card>
 
       {loading ? (
-        <div className="h-64 rounded-2xl bg-white border border-[#E6E2D6] animate-pulse" />
+        <div className="h-64 rounded-2xl bg-white border border-[var(--line)] animate-pulse" />
       ) : (
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
           <Card className="lg:col-span-5">
@@ -244,18 +244,18 @@ export default function ReportsPage() {
             </CardHeader>
             <CardContent>
               {categoryBreakdown.length === 0 ? (
-                <p className="py-8 text-center text-xs text-[#6C7B74]">
+                <p className="py-8 text-center text-xs text-[var(--muted)]">
                   No expense data available for this range.
                 </p>
               ) : (
-                <div className="divide-y divide-[#EFECE3]">
+                <div className="divide-y divide-[var(--line)]">
                   {categoryBreakdown.map(({ category, amount }) => (
                     <div
                       key={category}
                       className="flex items-center justify-between py-3 text-sm"
                     >
-                      <span className="text-[#4B6057]">{category}</span>
-                      <span className="font-semibold tabular-nums text-[#16241F]">
+                      <span className="text-[var(--muted)]">{category}</span>
+                      <span className="font-semibold tabular-nums text-[var(--ink)]">
                         {formatCurrency(amount, currency)}
                       </span>
                     </div>
@@ -271,7 +271,7 @@ export default function ReportsPage() {
             </CardHeader>
             <CardContent className="p-0">
               {!report?.transactions?.length ? (
-                <p className="py-10 text-center text-xs text-[#6C7B74]">
+                <p className="py-10 text-center text-xs text-[var(--muted)]">
                   No transactions in this range.
                 </p>
               ) : (
@@ -283,30 +283,30 @@ export default function ReportsPage() {
                 >
                   <table className="w-full text-left text-sm">
                     <thead>
-                      <tr className="border-b border-[#E6E2D6] bg-[#FAF7F2]/70 text-[11px] font-semibold uppercase tracking-wider text-[#6C7B74]">
+                      <tr className="border-b border-[var(--line)] bg-[var(--background)]/70 text-[11px] font-semibold uppercase tracking-wider text-[var(--muted)]">
                         <th className="py-3 pl-6 pr-3">Date</th>
                         <th className="py-3 px-3">Description</th>
                         <th className="py-3 px-3">Category</th>
                         <th className="py-3 pl-3 pr-6 text-right">Amount</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#EFECE3]">
+                    <tbody className="divide-y divide-[var(--line)]">
                       {report.transactions.slice(0, 25).map((tx) => (
                         <tr key={tx.id}>
-                          <td className="py-3 pl-6 pr-3 text-xs text-[#5A6B63]">
+                          <td className="py-3 pl-6 pr-3 text-xs text-[var(--muted)]">
                             {formatDate(tx.date)}
                           </td>
-                          <td className="py-3 px-3 font-medium text-[#16241F]">
+                          <td className="py-3 px-3 font-medium text-[var(--ink)]">
                             {tx.description}
                           </td>
-                          <td className="py-3 px-3 text-xs text-[#5A6B63]">
+                          <td className="py-3 px-3 text-xs text-[var(--muted)]">
                             {tx.category}
                           </td>
                           <td
                             className={`py-3 pl-3 pr-6 text-right font-semibold tabular-nums ${
                               tx.type === "income"
-                                ? "text-[#18664E]"
-                                : "text-[#B36E5F]"
+                                ? "text-[var(--blue-dark)]"
+                                : "text-[var(--coral)]"
                             }`}
                           >
                             {tx.type === "income" ? "+" : "-"}

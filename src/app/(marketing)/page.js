@@ -63,7 +63,7 @@ export default function LandingPage() {
               <div className="mt-10 flex flex-wrap items-center gap-4">
                 <Link
                   href="/register"
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[#18664E] px-5 py-2 text-sm font-medium text-white shadow-sm hover:bg-[#12503D] transition-colors"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[var(--blue-dark)] px-5 py-2 text-sm font-medium text-white shadow-sm hover:bg-[var(--blue-dark)] transition-colors"
                 >
                   Get started
                   <ArrowRight className="h-4 w-4" />
@@ -259,7 +259,7 @@ export default function LandingPage() {
               </div>
 
               {/* Main Preview Canvas */}
-              <div className="lg:col-span-9 p-8 sm:p-10 space-y-8 bg-[#FAF9F6] overflow-y-auto custom-scrollbar">
+              <div className="lg:col-span-9 p-8 sm:p-10 space-y-8 bg-[var(--background)] overflow-y-auto custom-scrollbar">
                 {/* Greeting Banner */}
                 <div className="relative overflow-hidden rounded-3xl border border-[var(--line)] bg-white p-8">
                   <div className="relative z-10">

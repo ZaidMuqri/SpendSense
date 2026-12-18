@@ -49,18 +49,18 @@ export default function ProfilePage() {
       <div>
         <Link
           href="/settings"
-          className="inline-flex items-center gap-1.5 text-xs font-medium text-[#5A6B63] hover:text-[#18664E] mb-3"
+          className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--muted)] hover:text-[var(--blue-dark)] mb-3"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           Back to Settings
         </Link>
-        <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#3D876E]">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--blue-dark)]">
           Account
         </p>
-        <h2 className="mt-1 font-serif-display text-3xl font-normal text-[#16241F]">
+        <h2 className="mt-1 font-serif-display text-3xl font-normal text-[var(--ink)]">
           Profile
         </h2>
-        <p className="mt-1 text-sm text-[#5A6B63]">
+        <p className="mt-1 text-sm text-[var(--muted)]">
           Manage your personal details and security settings.
         </p>
       </div>
@@ -76,7 +76,7 @@ export default function ProfilePage() {
                 <div className="space-y-1.5">
                   <Label htmlFor="displayName">Full Name</Label>
                   <div className="relative">
-                    <User className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#7D8A83]" />
+                    <User className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[var(--muted)]" />
                     <Input
                       id="displayName"
                       value={displayName}
@@ -89,22 +89,22 @@ export default function ProfilePage() {
                 <div className="space-y-1.5">
                   <Label htmlFor="email">Email Address</Label>
                   <div className="relative">
-                    <Mail className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#7D8A83]" />
+                    <Mail className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[var(--muted)]" />
                     <Input
                       id="email"
                       value={email}
                       disabled
                       type="email"
-                      className="pl-10 bg-[#FAF7F2] text-[#6C7B74]"
+                      className="pl-10 bg-[var(--background)] text-[var(--muted)]"
                     />
                   </div>
                 </div>
               </div>
 
-              <div className="space-y-1.5 pt-4 border-t border-[#EFECE3]">
+              <div className="space-y-1.5 pt-4 border-t border-[var(--line)]">
                 <Label htmlFor="phone">Phone Number (optional)</Label>
                 <div className="relative">
-                  <Phone className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#7D8A83]" />
+                  <Phone className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[var(--muted)]" />
                   <Input
                     id="phone"
                     type="tel"
@@ -116,14 +116,14 @@ export default function ProfilePage() {
                 </div>
               </div>
 
-              <div className="flex flex-col gap-3 rounded-xl border border-[#E6E2D6] bg-[#FAF7F2] p-4 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex flex-col gap-3 rounded-xl border border-[var(--line)] bg-[var(--background)] p-4 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex items-center gap-3">
-                  <Lock className="h-4 w-4 text-[#18664E]" />
+                  <Lock className="h-4 w-4 text-[var(--blue-dark)]" />
                   <div>
-                    <p className="text-xs font-semibold text-[#16241F]">
+                    <p className="text-xs font-semibold text-[var(--ink)]">
                       Password &amp; security
                     </p>
-                    <p className="text-xs text-[#6C7B74]">
+                    <p className="text-xs text-[var(--muted)]">
                       Send a password reset link to your email.
                     </p>
                   </div>

@@ -1,129 +1,42 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,600;0,700;0,800;1,700&display=swap");
 @import "tailwindcss";
 
 :root {
-  /* SpendSense Finalized Figma Palette — Ivory, Emerald, Coral & Champagne */
-  --background: #FAF7F2;
-  --foreground: #16241F;
-  --surface: #FFFFFF;
-  --surface-secondary: #F6F3EA;
-  --surface-tint: #F3F0E7;
-  --border: #E6E2D6;
-  --border-light: #EFECE3;
-
-  /* Primary Deep Emerald & Sage */
-  --color-primary: #18664E;
-  --color-primary-hover: #12503D;
-  --color-secondary: #3D876E;
-  --color-sage-tint: #E6F0EC;
-  --color-sage-soft: #EEF4F0;
-  --color-dark: #16241F;
-  --color-ink-muted: #4B6057;
-
-  /* Muted Coral & Warm Champagne */
-  --color-coral: #B36E5F;
-  --color-coral-soft: #FBF1EF;
-  --color-champagne: #C29752;
-  --color-taupe: #A38B65;
-  --color-beige-surface: #F3EDE0;
-
-  /* Semantic */
-  --color-income: #18664E;
-  --color-expense: #B36E5F;
-  --color-warning: #C29752;
-  --color-success: #18664E;
-  --color-error: #B36E5F;
-
-  --muted: #5A6B63;
-  --muted-foreground: #6C7B74;
-
-  --radius: 0.875rem;
-  --shadow: 0 1px 2px 0 rgb(22 36 31 / 0.04), 0 1px 3px 0 rgb(22 36 31 / 0.03);
-  --shadow-md: 0 8px 24px -6px rgb(22 36 31 / 0.06), 0 2px 6px -1px rgb(22 36 31 / 0.03);
+  --ink: #253248;
+  --muted: #718096;
+  --blue: #7ba7d7;
+  --blue-dark: #557fae;
+  --coral: #f4a4a4;
+  --mint: #9ad3c8;
+  --sand: #f3e5d0;
+  --line: #e7ebf0;
+  --surface: #ffffff;
+  --background: #f8fafc;
+  --radius: 20px;
+  --shadow: 0 7px 26px rgba(50, 65, 88, 0.045);
 }
 
-@theme {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-surface: var(--surface);
-  --color-surface-secondary: var(--surface-secondary);
-  --color-surface-tint: var(--surface-tint);
-  --color-border: var(--border);
-  --color-border-light: var(--border-light);
-  --color-primary: var(--color-primary);
-  --color-primary-hover: var(--color-primary-hover);
-  --color-secondary: var(--color-secondary);
-  --color-sage-tint: var(--color-sage-tint);
-  --color-sage-soft: var(--color-sage-soft);
-  --color-dark: var(--color-dark);
-  --color-ink-muted: var(--color-ink-muted);
-  --color-coral: var(--color-coral);
-  --color-coral-soft: var(--color-coral-soft);
-  --color-champagne: var(--color-champagne);
-  --color-taupe: var(--color-taupe);
-  --color-beige-surface: var(--color-beige-surface);
-  --color-income: var(--color-income);
-  --color-expense: var(--color-expense);
-  --color-warning: var(--color-warning);
-  --color-success: var(--color-success);
-  --color-error: var(--color-error);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --font-serif: var(--font-serif), Georgia, "Times New Roman", serif;
-  --font-sans: var(--font-sans), system-ui, -apple-system, sans-serif;
+@layer base {
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--background);
+    color: var(--ink);
+    font-family: "DM Sans", sans-serif;
+  }
 }
 
-html {
-  scroll-behavior: smooth;
-  color-scheme: light;
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-sans);
-}
-
-* {
-  border-color: var(--border);
-}
-
-.font-serif-display {
-  font-family: var(--font-serif);
-  letter-spacing: -0.02em;
-}
-
-.tabular-nums {
-  font-variant-numeric: tabular-nums;
-}
-
-/* Native modal dialog scroll containment per Modern Web Guidance */
-dialog:modal {
-  overscroll-behavior: contain;
+@layer components {
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--shadow);
+  }
 }
 
 dialog::backdrop {
-  background: rgba(22, 36, 31, 0.38);
+  background: rgba(37, 50, 72, 0.5);
   backdrop-filter: blur(4px);
-  overflow: hidden;
-  overscroll-behavior: contain;
-}
-
-/* Mobile navigation drawer using scroll-snap */
-.spendsense-drawer {
-  --drawer-width: min(19rem, 82dvw, 100dvw - 24px);
-  inset: 0;
-  width: auto;
-  height: auto;
-  max-width: none;
-  max-height: none;
-  margin: 0;
-  padding: 0;
-  background: transparent;
-  border: 0;
-  overflow: visible;
-}
-
-.spendsense-drawer::backdrop {
-  background: rgba(22, 36, 31, 0.4);
-  backdrop-filter: blur(3px);
 }

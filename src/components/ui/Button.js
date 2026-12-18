@@ -16,21 +16,21 @@ export function Button({
 
   const variants = {
     default:
-      "bg-[#18664E] text-white hover:bg-[#12503D] shadow-sm active:scale-[0.99]",
+      "bg-[var(--blue-dark)] text-white hover:bg-[var(--blue-dark)] shadow-sm active:scale-[0.99]",
     secondary:
-      "bg-[#F6F3EA] text-[#16241F] border border-[#E6E2D6] hover:bg-[#EDE8DA]",
+      "bg-[var(--background)] text-[var(--ink)] border border-[var(--line)] hover:bg-[var(--line)]",
     outline:
-      "bg-white text-[#16241F] border border-[#E6E2D6] hover:bg-[#FAF7F2] hover:border-[#D6D0C0]",
+      "bg-white text-[var(--ink)] border border-[var(--line)] hover:bg-[var(--background)] hover:border-[var(--line)]",
     ghost:
-      "text-[#4B6057] hover:bg-[#F3F0E7] hover:text-[#16241F]",
+      "text-[var(--muted)] hover:bg-[var(--background)] hover:text-[var(--ink)]",
     soft:
-      "bg-[#E6F0EC] text-[#18664E] hover:bg-[#D8E8E2]",
+      "bg-[var(--background)] text-[var(--blue-dark)] hover:bg-[var(--line)]",
     danger:
-      "bg-[#B36E5F] text-white hover:bg-[#9B5B4D] shadow-sm",
+      "bg-[var(--coral)] text-white hover:bg-[var(--coral)] shadow-sm",
     "danger-outline":
-      "bg-white text-[#B36E5F] border border-[#E6D4CF] hover:bg-[#FBF1EF]",
+      "bg-white text-[var(--coral)] border border-[var(--sand)] hover:bg-[var(--background)]",
     success:
-      "bg-[#18664E] text-white hover:bg-[#12503D]",
+      "bg-[var(--blue-dark)] text-white hover:bg-[var(--blue-dark)]",
   };
 
   const sizes = {
@@ -41,7 +41,7 @@ export function Button({
   };
 
   const classes = cn(
-    "inline-flex items-center justify-center font-medium transition-all duration-150 cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#18664E]/40 focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none",
+    "inline-flex items-center justify-center font-medium transition-all duration-150 cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--blue-dark)]/40 focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none",
     variants[variant] || variants.default,
     sizes[size] || sizes.medium,
     className

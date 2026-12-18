@@ -75,23 +75,23 @@ export function Header({ title, onMenuOpen, onAddTransaction }) {
   });
 
   return (
-    <header className="sticky top-0 z-20 flex h-16 items-center justify-between gap-4 border-b border-[#E6E2D6] bg-[#FAF7F2]/90 backdrop-blur-md px-4 lg:px-8">
+    <header className="sticky top-0 z-20 flex h-16 items-center justify-between gap-4 border-b border-var(--line) bg-var(--surface) text-var(--ink) px-4 lg:px-8">
       <div className="flex items-center gap-3 min-w-0">
         <button
           type="button"
           onClick={onMenuOpen}
-          className="lg:hidden inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#E6E2D6] bg-white text-[#16241F] hover:bg-[#F3F0E7] transition-colors cursor-pointer"
+          className="lg:hidden inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--line)] bg-[var(--surface)] text-[var(--ink)] hover:bg-[var(--blue-dark)] hover:text-white transition-colors cursor-pointer"
           aria-label="Open navigation menu"
         >
           <Menu className="h-4 w-4" />
         </button>
 
         <div className="flex items-center gap-2.5 min-w-0">
-          <h1 className="text-sm font-semibold text-[#16241F] truncate">
+          <h1 className="text-sm font-semibold text-[var(--ink)] truncate">
             {title}
           </h1>
-          <span className="hidden sm:inline-block text-[#C9C3B5]">·</span>
-          <span className="hidden sm:inline-block text-xs text-[#6C7B74]">
+          <span className="hidden sm:inline-block text-[var(--muted)]">·</span>
+          <span className="hidden sm:inline-block text-xs text-[var(--muted)]">
             {monthLabel}
           </span>
         </div>
@@ -99,14 +99,14 @@ export function Header({ title, onMenuOpen, onAddTransaction }) {
 
       <div className="flex items-center gap-2.5">
         <form onSubmit={handleSearchSubmit} className="relative hidden md:block">
-          <Search className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[#7D8A83]" />
+          <Search className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[var(--muted)]" />
           <input
             type="search"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Search transactions..."
             aria-label="Search transactions"
-            className="h-9 w-52 lg:w-64 rounded-full border border-[#E6E2D6] bg-white pl-9 pr-3.5 text-xs text-[#16241F] placeholder:text-[#8E9B95] focus:outline-none focus:border-[#18664E] transition-colors"
+            className="h-9 w-52 lg:w-64 rounded-full border border-[var(--line)] bg-[var(--surface)] pl-9 pr-3.5 text-xs text-[var(--ink)] placeholder:text-[var(--muted)] focus:outline-none focus:border-[var(--blue-dark)] transition-colors"
           />
         </form>
 
@@ -116,34 +116,34 @@ export function Header({ title, onMenuOpen, onAddTransaction }) {
             onClick={() => setNotifOpen((v) => !v)}
             aria-label="Notifications"
             aria-expanded={notifOpen}
-            className="relative inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#E6E2D6] bg-white text-[#4B6057] hover:bg-[#F3F0E7] hover:text-[#16241F] transition-colors cursor-pointer"
+            className="relative inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--line)] bg-[var(--surface)] text-[var(--ink)] hover:bg-[var(--blue-dark)] hover:text-white transition-colors cursor-pointer"
           >
             <Bell className="h-4 w-4" />
             {unreadCount > 0 && (
-              <span className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-[#B36E5F] ring-2 ring-white" />
+              <span className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-[var(--coral)] ring-2 ring-[var(--surface)]" />
             )}
           </button>
 
           {notifOpen && (
-            <div className="absolute right-0 mt-2 w-80 rounded-2xl border border-[#E6E2D6] bg-white shadow-xl z-40 overflow-hidden">
-              <div className="flex items-center justify-between px-4 py-3 border-b border-[#E6E2D6]">
-                <span className="text-xs font-semibold text-[#16241F]">
+            <div className="absolute right-0 mt-2 w-80 rounded-2xl border border-[var(--line)] bg-[var(--surface)] shadow-xl z-40 overflow-hidden">
+              <div className="flex items-center justify-between px-4 py-3 border-b border-[var(--line)]">
+                <span className="text-xs font-semibold text-[var(--ink)]">
                   Notifications
                 </span>
                 {unreadCount > 0 && (
                   <button
                     type="button"
                     onClick={handleMarkAllRead}
-                    className="inline-flex items-center gap-1 text-[11px] font-medium text-[#18664E] hover:underline cursor-pointer"
+                    className="inline-flex items-center gap-1 text-[11px] font-medium text-[var(--blue-dark)] hover:underline cursor-pointer"
                   >
                     <CheckCheck className="h-3.5 w-3.5" />
                     Mark all read
                   </button>
                 )}
               </div>
-              <div className="max-h-72 overflow-y-auto divide-y divide-[#EFECE3]">
+              <div className="max-h-72 overflow-y-auto divide-y divide-[var(--line)]">
                 {notifications.length === 0 ? (
-                  <div className="px-4 py-8 text-center text-xs text-[#6C7B74]">
+                  <div className="px-4 py-8 text-center text-xs text-[var(--muted)]">
                     You&apos;re all caught up. No alerts right now.
                   </div>
                 ) : (
@@ -151,13 +151,13 @@ export function Header({ title, onMenuOpen, onAddTransaction }) {
                     <div
                       key={n.id}
                       className={`px-4 py-3 text-xs ${
-                        n.read ? "bg-white" : "bg-[#FAF7F2]"
+                        n.read ? "bg-[var(--surface)]" : "bg-[var(--background)]"
                       }`}
                     >
-                      <p className="font-medium text-[#16241F]">{n.title}</p>
-                      <p className="mt-0.5 text-[#5A6B63]">{n.body}</p>
+                      <p className="font-medium text-[var(--ink)]">{n.title}</p>
+                      <p className="mt-0.5 text-[var(--muted)]">{n.body}</p>
                       {n.createdAt?.toDate && (
-                        <p className="mt-1 text-[11px] text-[#8E9B95]">
+                        <p className="mt-1 text-[11px] text-[var(--muted)]">
                           {formatRelativeDate(n.createdAt.toDate())}
                         </p>
                       )}

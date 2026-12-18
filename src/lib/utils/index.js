@@ -112,11 +112,11 @@ export function getCurrencySymbol(currency) {
 }
 
 export const CHART_PALETTE = [
-  "#18664E",
-  "#3D876E",
-  "#C29752",
-  "#B36E5F",
-  "#7B8D84",
-  "#A38B65",
-  "#5B776B",
+  "var(--blue-dark)",
+  "var(--blue-dark)",
+  "var(--sand)",
+  "var(--coral)",
+  "var(--muted)",
+  "var(--sand)",
+  "var(--muted)",
 ];

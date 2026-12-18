@@ -234,13 +234,13 @@ export default function GoalsPage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#3D876E]">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--blue-dark)]">
             Milestones
           </p>
-          <h2 className="mt-1 font-serif-display text-3xl font-normal text-[#16241F]">
+          <h2 className="mt-1 font-serif-display text-3xl font-normal text-[var(--ink)]">
             Savings Goals
           </h2>
-          <p className="mt-1 text-sm text-[#5A6B63]">
+          <p className="mt-1 text-sm text-[var(--muted)]">
             Build reserves deliberately and track every contribution.
           </p>
         </div>
@@ -254,32 +254,32 @@ export default function GoalsPage() {
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Card>
           <CardContent className="p-5">
-            <p className="text-xs font-medium text-[#5A6B63]">Active Goals</p>
-            <p className="mt-2 text-xl font-semibold tabular-nums text-[#16241F]">
+            <p className="text-xs font-medium text-[var(--muted)]">Active Goals</p>
+            <p className="mt-2 text-xl font-semibold tabular-nums text-[var(--ink)]">
               {goals.length}
             </p>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="p-5">
-            <p className="text-xs font-medium text-[#5A6B63]">Total Target</p>
-            <p className="mt-2 text-xl font-semibold tabular-nums text-[#16241F]">
+            <p className="text-xs font-medium text-[var(--muted)]">Total Target</p>
+            <p className="mt-2 text-xl font-semibold tabular-nums text-[var(--ink)]">
               {formatCurrency(totalTarget, currency)}
             </p>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="p-5">
-            <p className="text-xs font-medium text-[#5A6B63]">Total Saved</p>
-            <p className="mt-2 text-xl font-semibold tabular-nums text-[#18664E]">
+            <p className="text-xs font-medium text-[var(--muted)]">Total Saved</p>
+            <p className="mt-2 text-xl font-semibold tabular-nums text-[var(--blue-dark)]">
               {formatCurrency(totalSaved, currency)}
             </p>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="p-5">
-            <p className="text-xs font-medium text-[#5A6B63]">Completed</p>
-            <p className="mt-2 text-xl font-semibold tabular-nums text-[#18664E]">
+            <p className="text-xs font-medium text-[var(--muted)]">Completed</p>
+            <p className="mt-2 text-xl font-semibold tabular-nums text-[var(--blue-dark)]">
               {completedCount}
             </p>
           </CardContent>
@@ -287,8 +287,8 @@ export default function GoalsPage() {
       </div>
 
       {loadError && (
-        <div className="flex flex-col gap-3 rounded-2xl border border-[#E6D4CF] bg-[#FBF1EF] p-4 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-center gap-2.5 text-xs text-[#B36E5F]">
+        <div className="flex flex-col gap-3 rounded-2xl border border-[var(--sand)] bg-[var(--background)] p-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-center gap-2.5 text-xs text-[var(--coral)]">
             <AlertCircle className="h-4 w-4 shrink-0" />
             <span>{loadError}</span>
           </div>
@@ -304,20 +304,20 @@ export default function GoalsPage() {
           {[1, 2, 3].map((i) => (
             <div
               key={i}
-              className="h-44 rounded-2xl bg-white border border-[#E6E2D6] animate-pulse"
+              className="h-44 rounded-2xl bg-white border border-[var(--line)] animate-pulse"
             />
           ))}
         </div>
       ) : goals.length === 0 ? (
         <Card>
           <CardContent className="py-16 text-center">
-            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#E6F0EC] text-[#18664E]">
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--background)] text-[var(--blue-dark)]">
               <Target className="h-6 w-6" />
             </div>
-            <p className="mt-4 text-sm font-medium text-[#16241F]">
+            <p className="mt-4 text-sm font-medium text-[var(--ink)]">
               No savings goals yet
             </p>
-            <p className="mt-1 text-xs text-[#6C7B74]">
+            <p className="mt-1 text-xs text-[var(--muted)]">
               Create a goal for an emergency fund, travel, or major purchase.
             </p>
             <Button className="mt-5" onClick={openCreateModal}>
@@ -340,7 +340,7 @@ export default function GoalsPage() {
                 <CardContent className="p-6 space-y-4">
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-center gap-3 min-w-0">
-                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#E6F0EC] text-[#18664E]">
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--background)] text-[var(--blue-dark)]">
                         {completed ? (
                           <CheckCircle2 className="h-4 w-4" />
                         ) : (
@@ -348,10 +348,10 @@ export default function GoalsPage() {
                         )}
                       </span>
                       <div className="min-w-0">
-                        <h3 className="truncate text-base font-semibold text-[#16241F]">
+                        <h3 className="truncate text-base font-semibold text-[var(--ink)]">
                           {goal.name}
                         </h3>
-                        <p className="text-xs text-[#6C7B74]">
+                        <p className="text-xs text-[var(--muted)]">
                           {goal.targetDate
                             ? `Target ${formatDate(goal.targetDate)}`
                             : "Flexible timeline"}
@@ -361,8 +361,8 @@ export default function GoalsPage() {
                     <span
                       className={`shrink-0 rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
                         completed
-                          ? "bg-[#E6F0EC] text-[#18664E]"
-                          : "bg-[#F6F3EA] text-[#4B6057]"
+                          ? "bg-[var(--background)] text-[var(--blue-dark)]"
+                          : "bg-[var(--background)] text-[var(--muted)]"
                       }`}
                     >
                       {completed ? "Completed" : `${progress.toFixed(0)}%`}
@@ -371,22 +371,22 @@ export default function GoalsPage() {
 
                   <div>
                     <div className="flex items-baseline justify-between text-xs mb-2">
-                      <span className="font-semibold tabular-nums text-[#18664E]">
+                      <span className="font-semibold tabular-nums text-[var(--blue-dark)]">
                         {formatCurrency(current, currency)}
                       </span>
-                      <span className="tabular-nums text-[#6C7B74]">
+                      <span className="tabular-nums text-[var(--muted)]">
                         of {formatCurrency(target, currency)}
                       </span>
                     </div>
-                    <div className="h-2 w-full rounded-full bg-[#F3F0E7]">
+                    <div className="h-2 w-full rounded-full bg-[var(--background)]">
                       <div
-                        className="h-2 rounded-full bg-[#18664E] transition-all duration-500"
+                        className="h-2 rounded-full bg-[var(--blue-dark)] transition-all duration-500"
                         style={{ width: `${Math.min(progress, 100)}%` }}
                       />
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between pt-2 border-t border-[#EFECE3]">
+                  <div className="flex items-center justify-between pt-2 border-t border-[var(--line)]">
                     <Button
                       variant={completed ? "secondary" : "soft"}
                       size="small"
@@ -402,7 +402,7 @@ export default function GoalsPage() {
 
                     <div className="flex items-center gap-1">
                       {!completed && (
-                        <span className="mr-1 text-[11px] text-[#6C7B74] tabular-nums">
+                        <span className="mr-1 text-[11px] text-[var(--muted)] tabular-nums">
                           {formatCurrency(remaining, currency, { decimals: 0 })} left
                         </span>
                       )}
@@ -419,7 +419,7 @@ export default function GoalsPage() {
                         size="small"
                         aria-label={`Delete ${goal.name}`}
                         onClick={() => setDeleteTarget(goal)}
-                        className="hover:text-[#B36E5F] hover:bg-[#FBF1EF]"
+                        className="hover:text-[var(--coral)] hover:bg-[var(--background)]"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
                       </Button>
@@ -455,7 +455,7 @@ export default function GoalsPage() {
               {...register("name")}
             />
             {errors.name && (
-              <p className="text-xs text-[#B36E5F]">{errors.name.message}</p>
+              <p className="text-xs text-[var(--coral)]">{errors.name.message}</p>
             )}
           </div>
 
@@ -463,7 +463,7 @@ export default function GoalsPage() {
             <div className="space-y-1.5">
               <Label htmlFor="goal-target">Target ({currency})</Label>
               <div className="relative">
-                <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm text-[#5A6B63]">
+                <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm text-[var(--muted)]">
                   {getCurrencySymbol(currency)}
                 </span>
                 <Input
@@ -477,7 +477,7 @@ export default function GoalsPage() {
                 />
               </div>
               {errors.targetAmount && (
-                <p className="text-xs text-[#B36E5F]">
+                <p className="text-xs text-[var(--coral)]">
                   {errors.targetAmount.message}
                 </p>
               )}
@@ -486,7 +486,7 @@ export default function GoalsPage() {
             <div className="space-y-1.5">
               <Label htmlFor="goal-current">Saved Amount</Label>
               <div className="relative">
-                <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm text-[#5A6B63]">
+                <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm text-[var(--muted)]">
                   {getCurrencySymbol(currency)}
                 </span>
                 <Input
@@ -561,7 +561,7 @@ export default function GoalsPage() {
           <div className="space-y-1.5">
             <Label htmlFor="contrib-amount">Amount ({currency})</Label>
             <div className="relative">
-              <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm text-[#5A6B63]">
+              <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm text-[var(--muted)]">
                 {getCurrencySymbol(currency)}
               </span>
               <Input

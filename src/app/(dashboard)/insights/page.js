@@ -174,13 +174,13 @@ export default function InsightsPage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#3D876E]">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--blue-dark)]">
             Deterministic Analysis
           </p>
-          <h2 className="mt-1 font-serif-display text-3xl font-normal text-[#16241F]">
+          <h2 className="mt-1 font-serif-display text-3xl font-normal text-[var(--ink)]">
             AI Insights
           </h2>
-          <p className="mt-1 text-sm text-[#5A6B63]">
+          <p className="mt-1 text-sm text-[var(--muted)]">
             Rule-based financial observations generated directly from your
             ledger.
           </p>
@@ -196,7 +196,7 @@ export default function InsightsPage() {
           {[1, 2, 3].map((i) => (
             <div
               key={i}
-              className="h-36 rounded-2xl bg-white border border-[#E6E2D6] animate-pulse"
+              className="h-36 rounded-2xl bg-white border border-[var(--line)] animate-pulse"
             />
           ))}
         </div>
@@ -206,10 +206,10 @@ export default function InsightsPage() {
             const Icon = insight.icon;
             const iconBg =
               insight.tone === "coral"
-                ? "bg-[#FBF1EF] text-[#B36E5F]"
+                ? "bg-[var(--background)] text-[var(--coral)]"
                 : insight.tone === "champagne"
-                ? "bg-[#F5EFE3] text-[#A38B65]"
-                : "bg-[#E6F0EC] text-[#18664E]";
+                ? "bg-[var(--background)] text-[var(--sand)]"
+                : "bg-[var(--background)] text-[var(--blue-dark)]";
 
             return (
               <Card key={insight.id}>
@@ -219,10 +219,10 @@ export default function InsightsPage() {
                   >
                     <Icon className="h-4 w-4" />
                   </div>
-                  <h3 className="mt-4 text-base font-semibold text-[#16241F]">
+                  <h3 className="mt-4 text-base font-semibold text-[var(--ink)]">
                     {insight.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#5A6B63]">
+                  <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">
                     {insight.description}
                   </p>
                 </CardContent>
@@ -232,16 +232,16 @@ export default function InsightsPage() {
         </div>
       )}
 
-      <div className="rounded-2xl border border-[#E4DFD3] bg-gradient-to-r from-[#F5EFE3] to-[#EAF1EC] p-6">
+      <div className="rounded-2xl border border-[var(--sand)] bg-gradient-to-r from-[var(--sand)] to-[var(--background)] p-6">
         <div className="flex items-start gap-3">
-          <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white text-[#18664E] border border-[#E6E2D6]">
+          <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white text-[var(--blue-dark)] border border-[var(--line)]">
             <Sparkles className="h-4 w-4" />
           </div>
           <div>
-            <h3 className="text-sm font-semibold text-[#16241F]">
+            <h3 className="text-sm font-semibold text-[var(--ink)]">
               How insights are calculated
             </h3>
-            <p className="mt-1 text-xs leading-relaxed text-[#4B6057]">
+            <p className="mt-1 text-xs leading-relaxed text-[var(--muted)]">
               All observations are computed locally using deterministic rules on
               your Firestore transactions. No external third-party AI APIs
               receive your financial records.

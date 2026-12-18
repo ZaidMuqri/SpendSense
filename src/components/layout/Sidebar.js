@@ -54,9 +54,9 @@ function SidebarNavContent({ user, onLogout, onNavigate }) {
     .toUpperCase();
 
   return (
-    <div className="flex h-full min-h-0 flex-col bg-[#F6F3EA] text-[#16241F]">
+    <div className="flex h-full min-h-0 flex-col bg-[var(--surface-secondary)] text-[var(--ink)]">
       {/* Brand */}
-      <div className="flex h-16 shrink-0 items-center justify-between border-b border-[#E6E2D6] px-5">
+      <div className="flex h-16 shrink-0 items-center justify-between border-b border-var(--line) px-5">
         <BrandMark href="/dashboard" size="md" />
       </div>
 
@@ -67,7 +67,7 @@ function SidebarNavContent({ user, onLogout, onNavigate }) {
       >
         {Object.entries(groups).map(([group, items]) => (
           <div key={group}>
-            <h2 className="mb-2 px-3 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#7D8A83]">
+            <h2 className="mb-2 px-3 text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--muted)]">
               {group}
             </h2>
 
@@ -91,8 +91,8 @@ function SidebarNavContent({ user, onLogout, onNavigate }) {
                       className={cn(
                         "flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors",
                         active
-                          ? "bg-[#E6F0EC] text-[#18664E] shadow-[inset_0_0_0_1px_rgba(24,102,78,0.12)]"
-                          : "text-[#4B6057] hover:bg-[#ECE8DC] hover:text-[#16241F]"
+                          ? "bg-[var(--surface)] text-[var(--blue-dark)] shadow-[inset_0_0_0_1px_rgba(85,127,174,0.12)]"
+                          : "text-[var(--muted)] hover:bg-[var(--blue-dark)] hover:text-[var(--ink)]"
                       )}
                     >
                       {Icon && (
@@ -100,8 +100,8 @@ function SidebarNavContent({ user, onLogout, onNavigate }) {
                           className={cn(
                             "h-4 w-4 shrink-0",
                             active
-                              ? "text-[#18664E]"
-                              : "text-[#6C7B74]"
+                              ? "text-[var(--blue-dark)]"
+                              : "text-[var(--muted)]"
                           )}
                         />
                       )}
@@ -117,22 +117,22 @@ function SidebarNavContent({ user, onLogout, onNavigate }) {
       </nav>
 
       {/* Fixed bottom user section */}
-      <div className="shrink-0 border-t border-[#E6E2D6] bg-[#F6F3EA] p-3.5 space-y-2">
+      <div className="shrink-0 border-t border-var(--line) bg-[var(--surface)] p-3.5 space-y-2">
         <Link
           href="/settings/profile"
           onClick={onNavigate}
-          className="flex items-center gap-3 rounded-xl p-2 transition-colors hover:bg-[#ECE8DC]"
+          className="flex items-center gap-3 rounded-xl p-2 transition-colors hover:bg-[var(--background)]"
         >
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#18664E] text-xs font-semibold text-white">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--blue-dark)] text-xs font-semibold text-white">
             {initials || "S"}
           </div>
 
           <div className="min-w-0 flex-1">
-            <p className="truncate text-sm font-medium text-[#16241F]">
+            <p className="truncate text-sm font-medium text-[var(--ink)]">
               {displayName}
             </p>
 
-            <p className="truncate text-xs text-[#6C7B74]">
+            <p className="truncate text-xs text-[var(--muted)]">
               {user?.email || ""}
             </p>
           </div>
@@ -141,7 +141,7 @@ function SidebarNavContent({ user, onLogout, onNavigate }) {
         <button
           type="button"
           onClick={onLogout}
-          className="flex w-full cursor-pointer items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-medium text-[#5A6B63] transition-colors hover:bg-[#FBF1EF] hover:text-[#B36E5F]"
+          className="flex w-full cursor-pointer items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-medium text-[var(--muted)] transition-colors hover:bg-[rgba(244,164,164,0.15)] hover:text-[var(--coral)]"
         >
           <LogOut className="h-4 w-4" />
           <span>Sign out</span>
@@ -182,7 +182,7 @@ export function Sidebar({ user, onLogout, mobileOpen, onMobileClose }) {
   return (
     <>
       {/* Desktop fixed sidebar */}
-      <aside className="fixed inset-y-0 left-0 z-40 hidden h-dvh w-64 flex-col overflow-hidden border-r border-[#E6E2D6] bg-[#F6F3EA] lg:flex">
+      <aside className="fixed inset-y-0 left-0 z-40 hidden h-dvh w-64 flex-col overflow-hidden border-r border-var(--line) bg-[var(--surface)] lg:flex">
         <SidebarNavContent user={user} onLogout={onLogout} />
       </aside>
 
@@ -195,12 +195,12 @@ export function Sidebar({ user, onLogout, mobileOpen, onMobileClose }) {
         }}
         className="spendsense-drawer lg:hidden"
       >
-        <div className="relative flex h-dvh w-[min(19rem,84vw)] flex-col overflow-hidden border-r border-[#E6E2D6] bg-[#F6F3EA] shadow-2xl">
+        <div className="relative flex h-dvh w-[min(19rem,84vw)] flex-col overflow-hidden border-r border-var(--line) bg-[var(--surface)] shadow-2xl">
           <button
             type="button"
             onClick={onMobileClose}
             aria-label="Close navigation menu"
-            className="absolute right-3 top-4 z-10 inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-[#4B6057] hover:bg-[#ECE8DC]"
+            className="absolute right-3 top-4 z-10 inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-[var(--muted)] hover:bg-[var(--background)]"
           >
             <X className="h-4 w-4" />
           </button>

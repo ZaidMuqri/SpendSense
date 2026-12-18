@@ -146,13 +146,13 @@ function TransactionsInner({ initialQ }) {
     <div className="space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#3D876E]">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--blue-dark)]">
             Ledger
           </p>
-          <h2 className="mt-1 font-serif-display text-3xl font-normal text-[#16241F]">
+          <h2 className="mt-1 font-serif-display text-3xl font-normal text-[var(--ink)]">
             Transactions
           </h2>
-          <p className="mt-1 text-sm text-[#5A6B63]">
+          <p className="mt-1 text-sm text-[var(--muted)]">
             Review, filter, and manage every income and expense entry.
           </p>
         </div>
@@ -192,8 +192,8 @@ function TransactionsInner({ initialQ }) {
       </div>
 
       {loadError && (
-        <div className="flex flex-col gap-3 rounded-2xl border border-[#E6D4CF] bg-[#FBF1EF] p-4 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-center gap-2.5 text-xs text-[#B36E5F]">
+        <div className="flex flex-col gap-3 rounded-2xl border border-[var(--sand)] bg-[var(--background)] p-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-center gap-2.5 text-xs text-[var(--coral)]">
             <AlertCircle className="h-4 w-4 shrink-0" />
             <span>{loadError}</span>
           </div>
@@ -206,7 +206,7 @@ function TransactionsInner({ initialQ }) {
       {/* Filters */}
       <div className="grid grid-cols-1 gap-3 md:grid-cols-12">
         <div className="relative md:col-span-4">
-          <Search className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#7D8A83]" />
+          <Search className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[var(--muted)]" />
           <Input
             placeholder="Search by description..."
             value={search}
@@ -224,7 +224,7 @@ function TransactionsInner({ initialQ }) {
             setPage(1);
           }}
           aria-label="Filter by type"
-          className="md:col-span-2 h-11 rounded-xl border border-[#E4DFD3] bg-white px-3 text-sm text-[#16241F] focus:outline-none focus:border-[#18664E]"
+          className="md:col-span-2 h-11 rounded-xl border border-[var(--sand)] bg-white px-3 text-sm text-[var(--ink)] focus:outline-none focus:border-[var(--blue-dark)]"
         >
           <option value="all">All types</option>
           <option value="income">Income</option>
@@ -237,7 +237,7 @@ function TransactionsInner({ initialQ }) {
             setPage(1);
           }}
           aria-label="Filter by category"
-          className="md:col-span-2 h-11 rounded-xl border border-[#E4DFD3] bg-white px-3 text-sm text-[#16241F] focus:outline-none focus:border-[#18664E]"
+          className="md:col-span-2 h-11 rounded-xl border border-[var(--sand)] bg-white px-3 text-sm text-[var(--ink)] focus:outline-none focus:border-[var(--blue-dark)]"
         >
           <option value="all">All categories</option>
           {allCategories.map((c) => (
@@ -276,16 +276,16 @@ function TransactionsInner({ initialQ }) {
               {[1, 2, 3, 4].map((i) => (
                 <div
                   key={i}
-                  className="h-12 rounded-xl bg-[#F6F3EA] animate-pulse"
+                  className="h-12 rounded-xl bg-[var(--background)] animate-pulse"
                 />
               ))}
             </div>
           ) : filtered.length === 0 ? (
             <div className="px-6 py-16 text-center">
-              <p className="text-sm font-medium text-[#16241F]">
+              <p className="text-sm font-medium text-[var(--ink)]">
                 No matching transactions found
               </p>
-              <p className="mt-1 text-xs text-[#6C7B74]">
+              <p className="mt-1 text-xs text-[var(--muted)]">
                 Try clearing your filters or record a new transaction.
               </p>
             </div>
@@ -298,7 +298,7 @@ function TransactionsInner({ initialQ }) {
             >
               <table className="w-full text-left text-sm">
                 <thead>
-                  <tr className="border-b border-[#E6E2D6] bg-[#FAF7F2]/70 text-[11px] font-semibold uppercase tracking-wider text-[#6C7B74]">
+                  <tr className="border-b border-[var(--line)] bg-[var(--background)]/70 text-[11px] font-semibold uppercase tracking-wider text-[var(--muted)]">
                     <th className="py-3.5 pl-6 pr-3">Description</th>
                     <th className="py-3.5 px-3">Category</th>
                     <th className="py-3.5 px-3">Date &amp; Method</th>
@@ -307,19 +307,19 @@ function TransactionsInner({ initialQ }) {
                     <th className="py-3.5 pl-3 pr-6 text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#EFECE3]">
+                <tbody className="divide-y divide-[var(--line)]">
                   {paginated.map((tx) => (
                     <tr
                       key={tx.id}
-                      className="hover:bg-[#FAF7F2]/80 transition-colors"
+                      className="hover:bg-[var(--background)]/80 transition-colors"
                     >
                       <td className="py-3.5 pl-6 pr-3">
                         <div className="flex items-center gap-3">
                           <span
                             className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${
                               tx.type === "income"
-                                ? "bg-[#E6F0EC] text-[#18664E]"
-                                : "bg-[#F6F3EA] text-[#4B6057]"
+                                ? "bg-[var(--background)] text-[var(--blue-dark)]"
+                                : "bg-[var(--background)] text-[var(--muted)]"
                             }`}
                           >
                             {tx.type === "income" ? (
@@ -329,11 +329,11 @@ function TransactionsInner({ initialQ }) {
                             )}
                           </span>
                           <div className="min-w-0">
-                            <p className="font-medium text-[#16241F]">
+                            <p className="font-medium text-[var(--ink)]">
                               {tx.description}
                             </p>
                             {tx.notes && (
-                              <p className="text-xs text-[#6C7B74] truncate max-w-xs">
+                              <p className="text-xs text-[var(--muted)] truncate max-w-xs">
                                 {tx.notes}
                               </p>
                             )}
@@ -341,15 +341,15 @@ function TransactionsInner({ initialQ }) {
                         </div>
                       </td>
                       <td className="py-3.5 px-3">
-                        <span className="inline-block rounded-full border border-[#E6E2D6] bg-[#FAF7F2] px-2.5 py-0.5 text-xs font-medium text-[#4B6057]">
+                        <span className="inline-block rounded-full border border-[var(--line)] bg-[var(--background)] px-2.5 py-0.5 text-xs font-medium text-[var(--muted)]">
                           {tx.category}
                         </span>
                       </td>
                       <td className="py-3.5 px-3">
-                        <p className="text-sm text-[#16241F]">
+                        <p className="text-sm text-[var(--ink)]">
                           {formatDate(tx.date)}
                         </p>
-                        <p className="text-xs text-[#6C7B74]">
+                        <p className="text-xs text-[var(--muted)]">
                           {tx.paymentMethod}
                         </p>
                       </td>
@@ -357,8 +357,8 @@ function TransactionsInner({ initialQ }) {
                         <span
                           className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-medium capitalize ${
                             tx.type === "income"
-                              ? "bg-[#E6F0EC] text-[#18664E]"
-                              : "bg-[#FBF1EF] text-[#B36E5F]"
+                              ? "bg-[var(--background)] text-[var(--blue-dark)]"
+                              : "bg-[var(--background)] text-[var(--coral)]"
                           }`}
                         >
                           {tx.type}
@@ -368,8 +368,8 @@ function TransactionsInner({ initialQ }) {
                         <span
                           className={`font-semibold tabular-nums ${
                             tx.type === "income"
-                              ? "text-[#18664E]"
-                              : "text-[#B36E5F]"
+                              ? "text-[var(--blue-dark)]"
+                              : "text-[var(--coral)]"
                           }`}
                         >
                           {tx.type === "income" ? "+" : "-"}
@@ -394,7 +394,7 @@ function TransactionsInner({ initialQ }) {
                             size="small"
                             aria-label={`Delete ${tx.description}`}
                             onClick={() => setDeleteTarget(tx)}
-                            className="hover:text-[#B36E5F] hover:bg-[#FBF1EF]"
+                            className="hover:text-[var(--coral)] hover:bg-[var(--background)]"
                           >
                             <Trash2 className="h-3.5 w-3.5" />
                           </Button>
@@ -411,7 +411,7 @@ function TransactionsInner({ initialQ }) {
 
       {/* Pagination */}
       {filtered.length > 0 && (
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between text-xs text-[#5A6B63]">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between text-xs text-[var(--muted)]">
           <p>
             Showing {(safePage - 1) * PAGE_SIZE + 1} to{" "}
             {Math.min(safePage * PAGE_SIZE, filtered.length)} of{" "}
@@ -426,7 +426,7 @@ function TransactionsInner({ initialQ }) {
             >
               Previous
             </Button>
-            <span className="px-2 font-medium text-[#16241F]">
+            <span className="px-2 font-medium text-[var(--ink)]">
               Page {safePage} of {totalPages}
             </span>
             <Button
@@ -500,7 +500,7 @@ export default function TransactionsPage() {
   return (
     <Suspense
       fallback={
-        <div className="h-64 rounded-2xl bg-[#EFECE3] animate-pulse" />
+        <div className="h-64 rounded-2xl bg-[var(--line)] animate-pulse" />
       }
     >
       <TransactionsContent />
@@ -511,14 +511,14 @@ export default function TransactionsPage() {
 function SummaryTile({ label, value, tone }) {
   const toneClass =
     tone === "emerald"
-      ? "text-[#18664E]"
+      ? "text-[var(--blue-dark)]"
       : tone === "coral"
-      ? "text-[#B36E5F]"
-      : "text-[#16241F]";
+      ? "text-[var(--coral)]"
+      : "text-[var(--ink)]";
   return (
     <Card>
       <CardContent className="p-5">
-        <p className="text-xs font-medium text-[#5A6B63]">{label}</p>
+        <p className="text-xs font-medium text-[var(--muted)]">{label}</p>
         <p className={`mt-2 text-xl font-semibold tabular-nums ${toneClass}`}>
           {value}
         </p>

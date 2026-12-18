@@ -253,13 +253,13 @@ export default function BudgetsPage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#3D876E]">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--blue-dark)]">
             Planning
           </p>
-          <h2 className="mt-1 font-serif-display text-3xl font-normal text-[#16241F]">
+          <h2 className="mt-1 font-serif-display text-3xl font-normal text-[var(--ink)]">
             Budgets
           </h2>
-          <p className="mt-1 text-sm text-[#5A6B63]">
+          <p className="mt-1 text-sm text-[var(--muted)]">
             Set calm category limits and track period utilization.
           </p>
         </div>
@@ -273,34 +273,34 @@ export default function BudgetsPage() {
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Card>
           <CardContent className="p-5">
-            <p className="text-xs font-medium text-[#5A6B63]">Total Budgeted</p>
-            <p className="mt-2 text-xl font-semibold tabular-nums text-[#16241F]">
+            <p className="text-xs font-medium text-[var(--muted)]">Total Budgeted</p>
+            <p className="mt-2 text-xl font-semibold tabular-nums text-[var(--ink)]">
               {formatCurrency(totalBudgeted, currency)}
             </p>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="p-5">
-            <p className="text-xs font-medium text-[#5A6B63]">Period Spent</p>
-            <p className="mt-2 text-xl font-semibold tabular-nums text-[#B36E5F]">
+            <p className="text-xs font-medium text-[var(--muted)]">Period Spent</p>
+            <p className="mt-2 text-xl font-semibold tabular-nums text-[var(--coral)]">
               {formatCurrency(totalSpent, currency)}
             </p>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="p-5">
-            <p className="text-xs font-medium text-[#5A6B63]">Active Budgets</p>
-            <p className="mt-2 text-xl font-semibold tabular-nums text-[#18664E]">
+            <p className="text-xs font-medium text-[var(--muted)]">Active Budgets</p>
+            <p className="mt-2 text-xl font-semibold tabular-nums text-[var(--blue-dark)]">
               {budgets.length}
             </p>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="p-5">
-            <p className="text-xs font-medium text-[#5A6B63]">Over Limit</p>
+            <p className="text-xs font-medium text-[var(--muted)]">Over Limit</p>
             <p
               className={`mt-2 text-xl font-semibold tabular-nums ${
-                overBudgetCount > 0 ? "text-[#B36E5F]" : "text-[#18664E]"
+                overBudgetCount > 0 ? "text-[var(--coral)]" : "text-[var(--blue-dark)]"
               }`}
             >
               {overBudgetCount}
@@ -310,8 +310,8 @@ export default function BudgetsPage() {
       </div>
 
       {loadError && (
-        <div className="flex flex-col gap-3 rounded-2xl border border-[#E6D4CF] bg-[#FBF1EF] p-4 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-center gap-2.5 text-xs text-[#B36E5F]">
+        <div className="flex flex-col gap-3 rounded-2xl border border-[var(--sand)] bg-[var(--background)] p-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-center gap-2.5 text-xs text-[var(--coral)]">
             <AlertCircle className="h-4 w-4 shrink-0" />
             <span>{loadError}</span>
           </div>
@@ -323,7 +323,7 @@ export default function BudgetsPage() {
 
       {/* Search */}
       <div className="relative max-w-md">
-        <Search className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#7D8A83]" />
+        <Search className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[var(--muted)]" />
         <Input
           placeholder="Search budgets..."
           value={search}
@@ -340,16 +340,16 @@ export default function BudgetsPage() {
               {[1, 2, 3].map((i) => (
                 <div
                   key={i}
-                  className="h-12 rounded-xl bg-[#F6F3EA] animate-pulse"
+                  className="h-12 rounded-xl bg-[var(--background)] animate-pulse"
                 />
               ))}
             </div>
           ) : filteredBudgets.length === 0 ? (
             <div className="px-6 py-16 text-center">
-              <p className="text-sm font-medium text-[#16241F]">
+              <p className="text-sm font-medium text-[var(--ink)]">
                 No budgets created yet
               </p>
-              <p className="mt-1 text-xs text-[#6C7B74]">
+              <p className="mt-1 text-xs text-[var(--muted)]">
                 Create a monthly or weekly cap for any expense category.
               </p>
             </div>
@@ -362,7 +362,7 @@ export default function BudgetsPage() {
             >
               <table className="w-full text-left text-sm">
                 <thead>
-                  <tr className="border-b border-[#E6E2D6] bg-[#FAF7F2]/70 text-[11px] font-semibold uppercase tracking-wider text-[#6C7B74]">
+                  <tr className="border-b border-[var(--line)] bg-[var(--background)]/70 text-[11px] font-semibold uppercase tracking-wider text-[var(--muted)]">
                     <th className="py-3.5 pl-6 pr-3">Budget</th>
                     <th className="py-3.5 px-3">Category</th>
                     <th className="py-3.5 px-3 text-right">Limit</th>
@@ -372,7 +372,7 @@ export default function BudgetsPage() {
                     <th className="py-3.5 pl-3 pr-6 text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#EFECE3]">
+                <tbody className="divide-y divide-[var(--line)]">
                   {filteredBudgets.map((budget) => {
                     const spent = getSpentForBudget(budget);
                     const limit = Number(budget.amount || 0);
@@ -380,42 +380,42 @@ export default function BudgetsPage() {
                     const progress = limit > 0 ? (spent / limit) * 100 : 0;
                     const isOver = spent > limit;
                     const barColor = isOver
-                      ? "bg-[#B36E5F]"
+                      ? "bg-[var(--coral)]"
                       : progress > 70
-                      ? "bg-[#C29752]"
-                      : "bg-[#18664E]";
+                      ? "bg-[var(--sand)]"
+                      : "bg-[var(--blue-dark)]";
 
                     return (
                       <tr
                         key={budget.id}
-                        className="hover:bg-[#FAF7F2]/80 transition-colors"
+                        className="hover:bg-[var(--background)]/80 transition-colors"
                       >
                         <td className="py-3.5 pl-6 pr-3">
-                          <p className="font-medium text-[#16241F]">
+                          <p className="font-medium text-[var(--ink)]">
                             {budget.name}
                           </p>
-                          <p className="text-xs capitalize text-[#6C7B74]">
+                          <p className="text-xs capitalize text-[var(--muted)]">
                             {budget.period}
                           </p>
                         </td>
                         <td className="py-3.5 px-3">
-                          <span className="inline-block rounded-full border border-[#E6E2D6] bg-[#FAF7F2] px-2.5 py-0.5 text-xs font-medium text-[#4B6057]">
+                          <span className="inline-block rounded-full border border-[var(--line)] bg-[var(--background)] px-2.5 py-0.5 text-xs font-medium text-[var(--muted)]">
                             {budget.category}
                           </span>
                         </td>
-                        <td className="py-3.5 px-3 text-right font-medium tabular-nums text-[#16241F]">
+                        <td className="py-3.5 px-3 text-right font-medium tabular-nums text-[var(--ink)]">
                           {formatCurrency(limit, budget.currency || currency)}
                         </td>
                         <td
                           className={`py-3.5 px-3 text-right font-medium tabular-nums ${
-                            isOver ? "text-[#B36E5F]" : "text-[#16241F]"
+                            isOver ? "text-[var(--coral)]" : "text-[var(--ink)]"
                           }`}
                         >
                           {formatCurrency(spent, budget.currency || currency)}
                         </td>
                         <td className="py-3.5 px-3">
                           <div className="flex items-center gap-2.5">
-                            <div className="h-2 flex-1 rounded-full bg-[#F3F0E7]">
+                            <div className="h-2 flex-1 rounded-full bg-[var(--background)]">
                               <div
                                 className={`h-2 rounded-full transition-all duration-500 ${barColor}`}
                                 style={{
@@ -423,14 +423,14 @@ export default function BudgetsPage() {
                                 }}
                               />
                             </div>
-                            <span className="w-10 text-right text-xs font-medium tabular-nums text-[#5A6B63]">
+                            <span className="w-10 text-right text-xs font-medium tabular-nums text-[var(--muted)]">
                               {progress.toFixed(0)}%
                             </span>
                           </div>
                         </td>
                         <td
                           className={`py-3.5 px-3 text-right font-semibold tabular-nums ${
-                            remaining < 0 ? "text-[#B36E5F]" : "text-[#18664E]"
+                            remaining < 0 ? "text-[var(--coral)]" : "text-[var(--blue-dark)]"
                           }`}
                         >
                           {remaining < 0 ? "-" : ""}
@@ -454,7 +454,7 @@ export default function BudgetsPage() {
                               size="small"
                               aria-label={`Delete ${budget.name}`}
                               onClick={() => setDeleteTarget(budget)}
-                              className="hover:text-[#B36E5F] hover:bg-[#FBF1EF]"
+                              className="hover:text-[var(--coral)] hover:bg-[var(--background)]"
                             >
                               <Trash2 className="h-3.5 w-3.5" />
                             </Button>
@@ -493,14 +493,14 @@ export default function BudgetsPage() {
               {...register("name")}
             />
             {errors.name && (
-              <p className="text-xs text-[#B36E5F]">{errors.name.message}</p>
+              <p className="text-xs text-[var(--coral)]">{errors.name.message}</p>
             )}
           </div>
 
           <div className="space-y-1.5">
             <Label htmlFor="budget-amount">Spending Limit ({currency})</Label>
             <div className="relative">
-              <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm text-[#5A6B63]">
+              <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm text-[var(--muted)]">
                 {getCurrencySymbol(currency)}
               </span>
               <Input
@@ -514,7 +514,7 @@ export default function BudgetsPage() {
               />
             </div>
             {errors.amount && (
-              <p className="text-xs text-[#B36E5F]">{errors.amount.message}</p>
+              <p className="text-xs text-[var(--coral)]">{errors.amount.message}</p>
             )}
           </div>
 
@@ -525,7 +525,7 @@ export default function BudgetsPage() {
                 id="budget-category"
                 disabled={saving}
                 {...register("category")}
-                className="h-11 w-full rounded-xl border border-[#E4DFD3] bg-white px-3 text-sm text-[#16241F] focus:outline-none focus:border-[#18664E]"
+                className="h-11 w-full rounded-xl border border-[var(--sand)] bg-white px-3 text-sm text-[var(--ink)] focus:outline-none focus:border-[var(--blue-dark)]"
               >
                 {EXPENSE_CATEGORIES.map((c) => (
                   <option key={c} value={c}>
@@ -540,7 +540,7 @@ export default function BudgetsPage() {
                 id="budget-period"
                 disabled={saving}
                 {...register("period")}
-                className="h-11 w-full rounded-xl border border-[#E4DFD3] bg-white px-3 text-sm text-[#16241F] focus:outline-none focus:border-[#18664E]"
+                className="h-11 w-full rounded-xl border border-[var(--sand)] bg-white px-3 text-sm text-[var(--ink)] focus:outline-none focus:border-[var(--blue-dark)]"
               >
                 <option value="monthly">Monthly</option>
                 <option value="weekly">Weekly</option>

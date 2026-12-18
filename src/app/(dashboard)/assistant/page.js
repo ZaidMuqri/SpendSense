@@ -400,13 +400,13 @@ export default function AssistantPage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#3D876E]">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--blue-dark)]">
             Rule-based Q&amp;A
           </p>
-          <h2 className="mt-1 font-serif-display text-3xl font-normal text-[#16241F]">
+          <h2 className="mt-1 font-serif-display text-3xl font-normal text-[var(--ink)]">
             AI Assistant
           </h2>
-          <p className="mt-1 text-sm text-[#5A6B63]">
+          <p className="mt-1 text-sm text-[var(--muted)]">
             Ask direct questions about your balances, monthly cash flow,
             categories, budgets, and goals.
           </p>
@@ -425,8 +425,8 @@ export default function AssistantPage() {
       </div>
 
       {dataError && (
-        <div className="flex flex-col gap-3 rounded-2xl border border-[#E6D4CF] bg-[#FBF1EF] p-4 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-center gap-2.5 text-xs text-[#B36E5F]">
+        <div className="flex flex-col gap-3 rounded-2xl border border-[var(--sand)] bg-[var(--background)] p-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-center gap-2.5 text-xs text-[var(--coral)]">
             <AlertCircle className="h-4 w-4 shrink-0" />
             <span>{dataError}</span>
           </div>
@@ -448,12 +448,12 @@ export default function AssistantPage() {
               <div
                 className={`max-w-[82%] rounded-2xl px-4 py-3 text-sm leading-relaxed ${
                   msg.type === "user"
-                    ? "rounded-tr-sm bg-[#18664E] text-white"
-                    : "rounded-tl-sm border border-[#E6E2D6] bg-[#FAF7F2] text-[#16241F]"
+                    ? "rounded-tr-sm bg-[var(--blue-dark)] text-white"
+                    : "rounded-tl-sm border border-[var(--line)] bg-[var(--background)] text-[var(--ink)]"
                 }`}
               >
                 {msg.type === "bot" && (
-                  <div className="mb-1 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#3D876E]">
+                  <div className="mb-1 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[var(--blue-dark)]">
                     <Sparkles className="h-3 w-3" />
                     SpendSense
                   </div>
@@ -464,21 +464,21 @@ export default function AssistantPage() {
           ))}
           {replying && (
             <div className="flex justify-start">
-              <div className="rounded-2xl rounded-tl-sm border border-[#E6E2D6] bg-[#FAF7F2] px-4 py-2.5 text-xs text-[#6C7B74]">
+              <div className="rounded-2xl rounded-tl-sm border border-[var(--line)] bg-[var(--background)] px-4 py-2.5 text-xs text-[var(--muted)]">
                 Checking your ledger...
               </div>
             </div>
           )}
         </div>
 
-        <div className="border-t border-[#E6E2D6] bg-[#FAF7F2]/60 p-4 sm:p-5 space-y-3">
+        <div className="border-t border-[var(--line)] bg-[var(--background)]/60 p-4 sm:p-5 space-y-3">
           <div className="flex flex-wrap gap-2">
             {suggestions.map((q) => (
               <button
                 key={q}
                 type="button"
                 onClick={() => handleSend(q)}
-                className="rounded-full border border-[#E6E2D6] bg-white px-3 py-1 text-xs font-medium text-[#4B6057] hover:border-[#18664E] hover:text-[#18664E] transition-colors cursor-pointer"
+                className="rounded-full border border-[var(--line)] bg-white px-3 py-1 text-xs font-medium text-[var(--muted)] hover:border-[var(--blue-dark)] hover:text-[var(--blue-dark)] transition-colors cursor-pointer"
               >
                 {q}
               </button>
@@ -509,8 +509,8 @@ export default function AssistantPage() {
             </Button>
           </form>
 
-          <p className="flex items-center gap-1.5 text-[11px] text-[#6C7B74]">
-            <Bot className="h-3.5 w-3.5 text-[#3D876E]" />
+          <p className="flex items-center gap-1.5 text-[11px] text-[var(--muted)]">
+            <Bot className="h-3.5 w-3.5 text-[var(--blue-dark)]" />
             Deterministic assistant — answers are computed directly from your
             Firestore records with no external AI APIs.
           </p>

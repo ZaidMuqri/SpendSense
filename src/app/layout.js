@@ -30,7 +30,7 @@ export default function RootLayout({ children }) {
       className={`${newsreader.variable} ${jakarta.variable}`}
       suppressHydrationWarning
     >
-      <body className="antialiased selection:bg-[#18664E]/15 selection:text-[#16241F]">
+      <body className="antialiased selection:bg-[var(--blue-dark)]/15 selection:text-[var(--ink)]">
         <Providers>{children}</Providers>
       </body>
     </html>

@@ -36,25 +36,25 @@ export default function AdminPage() {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#FAF7F2]">
-        <div className="h-9 w-9 rounded-full border-2 border-[#18664E] border-t-transparent animate-spin" />
+      <div className="flex min-h-screen items-center justify-center bg-[var(--background)]">
+        <div className="h-9 w-9 rounded-full border-2 border-[var(--blue-dark)] border-t-transparent animate-spin" />
       </div>
     );
   }
 
   if (!user) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center bg-[#FAF7F2] px-4 text-center">
+      <div className="flex min-h-screen flex-col items-center justify-center bg-[var(--background)] px-4 text-center">
         <BrandMark href="/" size="lg" />
-        <h1 className="mt-6 font-serif-display text-3xl text-[#16241F]">
+        <h1 className="mt-6 font-serif-display text-3xl text-[var(--ink)]">
           Sign in required
         </h1>
-        <p className="mt-2 text-sm text-[#5A6B63]">
+        <p className="mt-2 text-sm text-[var(--muted)]">
           Sign in with an administrator account to access this console.
         </p>
         <Link
           href="/login"
-          className="mt-6 rounded-full bg-[#18664E] px-6 py-2.5 text-sm font-medium text-white"
+          className="mt-6 rounded-full bg-[var(--blue-dark)] px-6 py-2.5 text-sm font-medium text-white"
         >
           Go to sign in
         </Link>
@@ -69,19 +69,19 @@ export default function AdminPage() {
 
   if (!isAdmin) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center bg-[#FAF7F2] px-4 text-center">
-        <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#FBF1EF] text-[#B36E5F]">
+      <div className="flex min-h-screen flex-col items-center justify-center bg-[var(--background)] px-4 text-center">
+        <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--background)] text-[var(--coral)]">
           <Activity className="h-7 w-7" />
         </div>
-        <h1 className="mt-5 font-serif-display text-3xl text-[#16241F]">
+        <h1 className="mt-5 font-serif-display text-3xl text-[var(--ink)]">
           Access Denied
         </h1>
-        <p className="mt-2 text-sm text-[#5A6B63]">
+        <p className="mt-2 text-sm text-[var(--muted)]">
           You don&apos;t have permission to access the admin panel.
         </p>
         <Link
           href="/dashboard"
-          className="mt-6 rounded-full bg-[#18664E] px-6 py-2.5 text-sm font-medium text-white hover:bg-[#12503D] transition-colors"
+          className="mt-6 rounded-full bg-[var(--blue-dark)] px-6 py-2.5 text-sm font-medium text-white hover:bg-[var(--blue-dark)] transition-colors"
         >
           Return to Dashboard
         </Link>
@@ -90,13 +90,13 @@ export default function AdminPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#FAF7F2] text-[#16241F]">
-      <header className="border-b border-[#E6E2D6] bg-white/80 backdrop-blur-md">
+    <div className="min-h-screen bg-[var(--background)] text-[var(--ink)]">
+      <header className="border-b border-[var(--line)] bg-white/80 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
           <BrandMark href="/dashboard" size="md" />
           <Link
             href="/dashboard"
-            className="text-xs font-medium text-[#18664E] hover:underline"
+            className="text-xs font-medium text-[var(--blue-dark)] hover:underline"
           >
             ← Back to Dashboard
           </Link>
@@ -105,13 +105,13 @@ export default function AdminPage() {
 
       <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8 space-y-6">
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#3D876E]">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--blue-dark)]">
             Administration
           </p>
-          <h1 className="mt-1 font-serif-display text-3xl text-[#16241F]">
+          <h1 className="mt-1 font-serif-display text-3xl text-[var(--ink)]">
             Admin Panel
           </h1>
-          <p className="mt-1 text-sm text-[#5A6B63]">
+          <p className="mt-1 text-sm text-[var(--muted)]">
             Manage categories, system activity, and workspace metrics.
           </p>
         </div>
@@ -129,8 +129,8 @@ export default function AdminPage() {
                   onClick={() => setActiveSection(key)}
                   className={`inline-flex items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-xs font-medium transition-colors whitespace-nowrap cursor-pointer ${
                     active
-                      ? "bg-[#E6F0EC] text-[#18664E]"
-                      : "text-[#4B6057] hover:bg-[#EFECE3]"
+                      ? "bg-[var(--background)] text-[var(--blue-dark)]"
+                      : "text-[var(--muted)] hover:bg-[var(--line)]"
                   }`}
                 >
                   {Icon && <Icon className="h-4 w-4" />}
@@ -162,7 +162,7 @@ function AdminUsers({ user }) {
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
             <thead>
-              <tr className="border-b border-[#E6E2D6] bg-[#FAF7F2]/70 text-[11px] font-semibold uppercase tracking-wider text-[#6C7B74]">
+              <tr className="border-b border-[var(--line)] bg-[var(--background)]/70 text-[11px] font-semibold uppercase tracking-wider text-[var(--muted)]">
                 <th className="py-3 pl-6 pr-3">Name</th>
                 <th className="py-3 px-3">Email</th>
                 <th className="py-3 px-3">Role</th>
@@ -170,16 +170,16 @@ function AdminUsers({ user }) {
               </tr>
             </thead>
             <tbody>
-              <tr className="border-b border-[#EFECE3]">
-                <td className="py-4 pl-6 pr-3 font-medium text-[#16241F]">
+              <tr className="border-b border-[var(--line)]">
+                <td className="py-4 pl-6 pr-3 font-medium text-[var(--ink)]">
                   {user.displayName || "Admin User"}
                 </td>
-                <td className="py-4 px-3 text-[#5A6B63]">{user.email}</td>
-                <td className="py-4 px-3 font-medium text-[#18664E]">
+                <td className="py-4 px-3 text-[var(--muted)]">{user.email}</td>
+                <td className="py-4 px-3 font-medium text-[var(--blue-dark)]">
                   Administrator
                 </td>
                 <td className="py-4 pl-3 pr-6 text-right">
-                  <span className="rounded-full bg-[#E6F0EC] px-2.5 py-0.5 text-xs font-medium text-[#18664E]">
+                  <span className="rounded-full bg-[var(--background)] px-2.5 py-0.5 text-xs font-medium text-[var(--blue-dark)]">
                     Active
                   </span>
                 </td>
@@ -281,7 +281,7 @@ function AdminCategories({ user }) {
 
   if (loading) {
     return (
-      <div className="h-48 animate-pulse rounded-2xl bg-white border border-[#E6E2D6]" />
+      <div className="h-48 animate-pulse rounded-2xl bg-white border border-[var(--line)]" />
     );
   }
 
@@ -298,7 +298,7 @@ function AdminCategories({ user }) {
         {formOpen && (
           <form
             onSubmit={handleSave}
-            className="rounded-xl border border-[#E6E2D6] bg-[#FAF7F2] p-4 space-y-3"
+            className="rounded-xl border border-[var(--line)] bg-[var(--background)] p-4 space-y-3"
           >
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div className="space-y-1.5">
@@ -317,7 +317,7 @@ function AdminCategories({ user }) {
                   id="cat-type"
                   value={type}
                   onChange={(e) => setType(e.target.value)}
-                  className="h-11 w-full rounded-xl border border-[#E4DFD3] bg-white px-3 text-sm text-[#16241F]"
+                  className="h-11 w-full rounded-xl border border-[var(--sand)] bg-white px-3 text-sm text-[var(--ink)]"
                 >
                   <option value="expense">Expense</option>
                   <option value="income">Income</option>
@@ -343,17 +343,17 @@ function AdminCategories({ user }) {
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
             <thead>
-              <tr className="border-b border-[#E6E2D6] text-[11px] font-semibold uppercase tracking-wider text-[#6C7B74]">
+              <tr className="border-b border-[var(--line)] text-[11px] font-semibold uppercase tracking-wider text-[var(--muted)]">
                 <th className="py-3">Name</th>
                 <th className="py-3">Type</th>
                 <th className="py-3 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#EFECE3]">
+            <tbody className="divide-y divide-[var(--line)]">
               {categories.map((cat) => (
                 <tr key={cat.id}>
-                  <td className="py-3 font-medium text-[#16241F]">{cat.name}</td>
-                  <td className="py-3 capitalize text-[#5A6B63]">{cat.type}</td>
+                  <td className="py-3 font-medium text-[var(--ink)]">{cat.name}</td>
+                  <td className="py-3 capitalize text-[var(--muted)]">{cat.type}</td>
                   <td className="py-3 text-right">
                     <div className="inline-flex gap-1">
                       <Button
@@ -367,7 +367,7 @@ function AdminCategories({ user }) {
                         variant="ghost"
                         size="small"
                         onClick={() => handleDelete(cat.id)}
-                        className="hover:text-[#B36E5F] hover:bg-[#FBF1EF]"
+                        className="hover:text-[var(--coral)] hover:bg-[var(--background)]"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
                       </Button>
@@ -379,7 +379,7 @@ function AdminCategories({ user }) {
                 <tr>
                   <td
                     colSpan={3}
-                    className="py-8 text-center text-xs text-[#6C7B74]"
+                    className="py-8 text-center text-xs text-[var(--muted)]"
                   >
                     No categories found.
                   </td>
@@ -433,7 +433,7 @@ function AdminStatistics({ user }) {
         {[1, 2, 3, 4].map((i) => (
           <div
             key={i}
-            className="h-24 rounded-2xl bg-white border border-[#E6E2D6] animate-pulse"
+            className="h-24 rounded-2xl bg-white border border-[var(--line)] animate-pulse"
           />
         ))}
       </div>
@@ -444,34 +444,34 @@ function AdminStatistics({ user }) {
     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
       <Card>
         <CardContent className="p-5">
-          <p className="text-xs font-medium text-[#5A6B63]">Total Users</p>
-          <p className="mt-2 text-2xl font-semibold tabular-nums text-[#16241F]">
+          <p className="text-xs font-medium text-[var(--muted)]">Total Users</p>
+          <p className="mt-2 text-2xl font-semibold tabular-nums text-[var(--ink)]">
             {stats.users}
           </p>
         </CardContent>
       </Card>
       <Card>
         <CardContent className="p-5">
-          <p className="text-xs font-medium text-[#5A6B63]">
+          <p className="text-xs font-medium text-[var(--muted)]">
             Total Transactions
           </p>
-          <p className="mt-2 text-2xl font-semibold tabular-nums text-[#16241F]">
+          <p className="mt-2 text-2xl font-semibold tabular-nums text-[var(--ink)]">
             {stats.transactions}
           </p>
         </CardContent>
       </Card>
       <Card>
         <CardContent className="p-5">
-          <p className="text-xs font-medium text-[#5A6B63]">Total Categories</p>
-          <p className="mt-2 text-2xl font-semibold tabular-nums text-[#16241F]">
+          <p className="text-xs font-medium text-[var(--muted)]">Total Categories</p>
+          <p className="mt-2 text-2xl font-semibold tabular-nums text-[var(--ink)]">
             {stats.categories}
           </p>
         </CardContent>
       </Card>
       <Card>
         <CardContent className="p-5">
-          <p className="text-xs font-medium text-[#5A6B63]">System Status</p>
-          <p className="mt-2 text-2xl font-semibold text-[#18664E]">Online</p>
+          <p className="text-xs font-medium text-[var(--muted)]">System Status</p>
+          <p className="mt-2 text-2xl font-semibold text-[var(--blue-dark)]">Online</p>
         </CardContent>
       </Card>
     </div>
@@ -525,7 +525,7 @@ function AdminActivity({ user }) {
         {[1, 2, 3, 4].map((i) => (
           <div
             key={i}
-            className="h-12 animate-pulse rounded-xl bg-white border border-[#E6E2D6]"
+            className="h-12 animate-pulse rounded-xl bg-white border border-[var(--line)]"
           />
         ))}
       </div>
@@ -541,20 +541,20 @@ function AdminActivity({ user }) {
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
             <thead>
-              <tr className="border-b border-[#E6E2D6] bg-[#FAF7F2]/70 text-[11px] font-semibold uppercase tracking-wider text-[#6C7B74]">
+              <tr className="border-b border-[var(--line)] bg-[var(--background)]/70 text-[11px] font-semibold uppercase tracking-wider text-[var(--muted)]">
                 <th className="py-3 pl-6 pr-3">Action</th>
                 <th className="py-3 px-3">Details</th>
                 <th className="py-3 pl-3 pr-6 text-right">Time</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#EFECE3]">
+            <tbody className="divide-y divide-[var(--line)]">
               {activities.map((act) => (
                 <tr key={act.id}>
-                  <td className="py-3 pl-6 pr-3 font-medium text-[#16241F]">
+                  <td className="py-3 pl-6 pr-3 font-medium text-[var(--ink)]">
                     {act.action}
                   </td>
-                  <td className="py-3 px-3 text-[#5A6B63]">{act.detail}</td>
-                  <td className="py-3 pl-3 pr-6 text-right text-xs text-[#6C7B74]">
+                  <td className="py-3 px-3 text-[var(--muted)]">{act.detail}</td>
+                  <td className="py-3 pl-3 pr-6 text-right text-xs text-[var(--muted)]">
                     {act.time ? new Date(act.time).toLocaleString() : "—"}
                   </td>
                 </tr>
@@ -563,7 +563,7 @@ function AdminActivity({ user }) {
                 <tr>
                   <td
                     colSpan={3}
-                    className="py-8 text-center text-xs text-[#6C7B74]"
+                    className="py-8 text-center text-xs text-[var(--muted)]"
                   >
                     No activity logs available.
                   </td>

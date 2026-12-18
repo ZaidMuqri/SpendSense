@@ -44,13 +44,13 @@ export default function SettingsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#3D876E]">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--blue-dark)]">
           Preferences
         </p>
-        <h2 className="mt-1 font-serif-display text-3xl font-normal text-[#16241F]">
+        <h2 className="mt-1 font-serif-display text-3xl font-normal text-[var(--ink)]">
           Settings
         </h2>
-        <p className="mt-1 text-sm text-[#5A6B63]">
+        <p className="mt-1 text-sm text-[var(--muted)]">
           Configure your display currency, profile, and account actions.
         </p>
       </div>
@@ -64,19 +64,19 @@ export default function SettingsPage() {
             </CardHeader>
             <CardContent className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex items-center gap-4">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#18664E] text-sm font-semibold text-white">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[var(--blue-dark)] text-sm font-semibold text-white">
                   {initials || "S"}
                 </div>
                 <div>
-                  <p className="text-sm font-semibold text-[#16241F]">
+                  <p className="text-sm font-semibold text-[var(--ink)]">
                     {displayName}
                   </p>
-                  <p className="text-xs text-[#6C7B74]">{user?.email || ""}</p>
+                  <p className="text-xs text-[var(--muted)]">{user?.email || ""}</p>
                 </div>
               </div>
               <Link
                 href="/settings/profile"
-                className="inline-flex items-center justify-center rounded-full border border-[#E6E2D6] bg-white px-4 py-2 text-xs font-medium text-[#16241F] hover:bg-[#FAF7F2] transition-colors"
+                className="inline-flex items-center justify-center rounded-full border border-[var(--line)] bg-white px-4 py-2 text-xs font-medium text-[var(--ink)] hover:bg-[var(--background)] transition-colors"
               >
                 Edit profile
               </Link>
@@ -95,7 +95,7 @@ export default function SettingsPage() {
                   id="currency"
                   value={currency}
                   onChange={handleCurrencyChange}
-                  className="h-11 w-full rounded-xl border border-[#E4DFD3] bg-white px-3.5 text-sm text-[#16241F] focus:outline-none focus:border-[#18664E]"
+                  className="h-11 w-full rounded-xl border border-[var(--sand)] bg-white px-3.5 text-sm text-[var(--ink)] focus:outline-none focus:border-[var(--blue-dark)]"
                 >
                   {CURRENCIES.map((c) => (
                     <option key={c.code} value={c.code}>
@@ -103,16 +103,16 @@ export default function SettingsPage() {
                     </option>
                   ))}
                 </select>
-                <p className="text-xs text-[#6C7B74]">
+                <p className="text-xs text-[var(--muted)]">
                   Used across dashboard totals, charts, budgets, and reports.
                 </p>
               </div>
 
-              <div className="rounded-xl border border-[#E6E2D6] bg-[#FAF7F2] p-4 flex items-center justify-between">
-                <span className="text-xs font-medium uppercase tracking-wider text-[#6C7B74]">
+              <div className="rounded-xl border border-[var(--line)] bg-[var(--background)] p-4 flex items-center justify-between">
+                <span className="text-xs font-medium uppercase tracking-wider text-[var(--muted)]">
                   Preview format
                 </span>
-                <span className="text-base font-semibold tabular-nums text-[#18664E]">
+                <span className="text-base font-semibold tabular-nums text-[var(--blue-dark)]">
                   {formatCurrency(12500.5, currency)}
                 </span>
               </div>
@@ -125,69 +125,69 @@ export default function SettingsPage() {
             <CardHeader>
               <CardTitle>Workspace shortcuts</CardTitle>
             </CardHeader>
-            <CardContent className="divide-y divide-[#EFECE3] p-0">
+            <CardContent className="divide-y divide-[var(--line)] p-0">
               <Link
                 href="/reports"
-                className="flex items-center justify-between px-6 py-4 hover:bg-[#FAF7F2] transition-colors"
+                className="flex items-center justify-between px-6 py-4 hover:bg-[var(--background)] transition-colors"
               >
                 <div className="flex items-center gap-3">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#E6F0EC] text-[#18664E]">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--background)] text-[var(--blue-dark)]">
                     <Download className="h-4 w-4" />
                   </span>
                   <div>
-                    <p className="text-sm font-medium text-[#16241F]">
+                    <p className="text-sm font-medium text-[var(--ink)]">
                       Export data
                     </p>
-                    <p className="text-xs text-[#6C7B74]">
+                    <p className="text-xs text-[var(--muted)]">
                       Download CSV or PDF statements
                     </p>
                   </div>
                 </div>
-                <ChevronRight className="h-4 w-4 text-[#8E9B95]" />
+                <ChevronRight className="h-4 w-4 text-[var(--muted)]" />
               </Link>
 
               <div className="flex items-center justify-between px-6 py-4">
                 <div className="flex items-center gap-3">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#F6F3EA] text-[#4B6057]">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--background)] text-[var(--muted)]">
                     <Globe className="h-4 w-4" />
                   </span>
                   <div>
-                    <p className="text-sm font-medium text-[#16241F]">
+                    <p className="text-sm font-medium text-[var(--ink)]">
                       Language
                     </p>
-                    <p className="text-xs text-[#6C7B74]">English (Default)</p>
+                    <p className="text-xs text-[var(--muted)]">English (Default)</p>
                   </div>
                 </div>
               </div>
 
               <Link
                 href="/settings/profile"
-                className="flex items-center justify-between px-6 py-4 hover:bg-[#FAF7F2] transition-colors"
+                className="flex items-center justify-between px-6 py-4 hover:bg-[var(--background)] transition-colors"
               >
                 <div className="flex items-center gap-3">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#F6F3EA] text-[#4B6057]">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--background)] text-[var(--muted)]">
                     <User className="h-4 w-4" />
                   </span>
                   <div>
-                    <p className="text-sm font-medium text-[#16241F]">
+                    <p className="text-sm font-medium text-[var(--ink)]">
                       Profile details
                     </p>
-                    <p className="text-xs text-[#6C7B74]">
+                    <p className="text-xs text-[var(--muted)]">
                       Update display name &amp; info
                     </p>
                   </div>
                 </div>
-                <ChevronRight className="h-4 w-4 text-[#8E9B95]" />
+                <ChevronRight className="h-4 w-4 text-[var(--muted)]" />
               </Link>
             </CardContent>
           </Card>
 
-          <Card className="border-[#E6D4CF] bg-[#FBF1EF]/40">
+          <Card className="border-[var(--sand)] bg-[var(--background)]/40">
             <CardHeader>
-              <CardTitle className="text-[#16241F]">Session</CardTitle>
+              <CardTitle className="text-[var(--ink)]">Session</CardTitle>
             </CardHeader>
             <CardContent>
-              <p className="text-xs text-[#5A6B63] mb-4">
+              <p className="text-xs text-[var(--muted)] mb-4">
                 Sign out of your SpendSense session on this browser.
               </p>
               <Button

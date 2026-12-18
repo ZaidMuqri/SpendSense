@@ -155,7 +155,7 @@ export function AddTransactionModal({
       subtitle="Log income or expenses to keep your cash flow up to date."
     >
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-        <div className="grid grid-cols-2 gap-2 p-1 rounded-xl bg-[#F6F3EA] border border-[#E6E2D6]">
+        <div className="grid grid-cols-2 gap-2 p-1 rounded-xl bg-[var(--background)] border border-[var(--line)]">
           {["expense", "income"].map((t) => (
             <button
               key={t}
@@ -169,9 +169,9 @@ export function AddTransactionModal({
               className={`h-9 rounded-lg text-xs font-semibold capitalize transition-all cursor-pointer ${
                 currentType === t
                   ? t === "income"
-                    ? "bg-[#18664E] text-white shadow-sm"
-                    : "bg-[#B36E5F] text-white shadow-sm"
-                  : "text-[#4B6057] hover:text-[#16241F]"
+                    ? "bg-[var(--blue-dark)] text-white shadow-sm"
+                    : "bg-[var(--coral)] text-white shadow-sm"
+                  : "text-[var(--muted)] hover:text-[var(--ink)]"
               }`}
             >
               {t}
@@ -191,7 +191,7 @@ export function AddTransactionModal({
             })}
           />
           {errors.description && (
-            <p className="text-xs text-[#B36E5F]">{errors.description.message}</p>
+            <p className="text-xs text-[var(--coral)]">{errors.description.message}</p>
           )}
         </div>
 
@@ -199,7 +199,7 @@ export function AddTransactionModal({
           <div className="space-y-1.5">
             <Label htmlFor="tx-amount">Amount ({currency})</Label>
             <div className="relative">
-              <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-medium text-[#5A6B63]">
+              <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-medium text-[var(--muted)]">
                 {currencySymbol}
               </span>
               <Input
@@ -213,7 +213,7 @@ export function AddTransactionModal({
               />
             </div>
             {errors.amount && (
-              <p className="text-xs text-[#B36E5F]">{errors.amount.message}</p>
+              <p className="text-xs text-[var(--coral)]">{errors.amount.message}</p>
             )}
           </div>
 
@@ -221,7 +221,7 @@ export function AddTransactionModal({
             <Label htmlFor="tx-date">Date</Label>
             <Input id="tx-date" type="date" disabled={saving} {...register("date")} />
             {errors.date && (
-              <p className="text-xs text-[#B36E5F]">{errors.date.message}</p>
+              <p className="text-xs text-[var(--coral)]">{errors.date.message}</p>
             )}
           </div>
         </div>
@@ -233,7 +233,7 @@ export function AddTransactionModal({
               id="tx-category"
               disabled={saving}
               {...register("category")}
-              className="h-11 w-full rounded-xl border border-[#E4DFD3] bg-white px-3 text-sm text-[#16241F] focus:outline-none focus:border-[#18664E] focus:ring-2 focus:ring-[#18664E]/15"
+              className="h-11 w-full rounded-xl border border-[var(--sand)] bg-white px-3 text-sm text-[var(--ink)] focus:outline-none focus:border-[var(--blue-dark)] focus:ring-2 focus:ring-[var(--blue-dark)]/15"
             >
               {categories.map((c) => (
                 <option key={c} value={c}>
@@ -242,7 +242,7 @@ export function AddTransactionModal({
               ))}
             </select>
             {errors.category && (
-              <p className="text-xs text-[#B36E5F]">{errors.category.message}</p>
+              <p className="text-xs text-[var(--coral)]">{errors.category.message}</p>
             )}
           </div>
 
@@ -252,7 +252,7 @@ export function AddTransactionModal({
               id="tx-method"
               disabled={saving}
               {...register("paymentMethod")}
-              className="h-11 w-full rounded-xl border border-[#E4DFD3] bg-white px-3 text-sm text-[#16241F] focus:outline-none focus:border-[#18664E] focus:ring-2 focus:ring-[#18664E]/15"
+              className="h-11 w-full rounded-xl border border-[var(--sand)] bg-white px-3 text-sm text-[var(--ink)] focus:outline-none focus:border-[var(--blue-dark)] focus:ring-2 focus:ring-[var(--blue-dark)]/15"
             >
               {PAYMENT_METHODS.map((m) => (
                 <option key={m} value={m}>
@@ -264,7 +264,7 @@ export function AddTransactionModal({
         </div>
 
         {suggestedCategory && (
-          <div className="flex items-center justify-between rounded-xl bg-[#E6F0EC] px-3 py-2 text-xs text-[#18664E]">
+          <div className="flex items-center justify-between rounded-xl bg-[var(--background)] px-3 py-2 text-xs text-[var(--blue-dark)]">
             <span className="inline-flex items-center gap-1.5 font-medium">
               <Sparkles className="h-3.5 w-3.5" />
               Suggested category: {suggestedCategory}

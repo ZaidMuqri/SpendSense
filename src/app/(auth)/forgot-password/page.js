@@ -61,16 +61,16 @@ export default function ForgotPasswordPage() {
       showcaseSubtitle="Recover access to your SpendSense account securely with Firebase verification."
     >
       {sent ? (
-        <div className="rounded-2xl border border-[#E6E2D6] bg-white p-6 text-center space-y-4">
-          <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-[#E6F0EC] text-[#18664E]">
+        <div className="rounded-2xl border border-[var(--line)] bg-white p-6 text-center space-y-4">
+          <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-[var(--background)] text-[var(--blue-dark)]">
             <Check className="h-5 w-5" />
           </div>
-          <p className="text-sm text-[#4B6057]">
+          <p className="text-sm text-[var(--muted)]">
             Follow the instructions in the email to choose a new password.
           </p>
           <Link
             href="/login"
-            className="inline-flex w-full items-center justify-center rounded-full bg-[#18664E] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#12503D] transition-colors"
+            className="inline-flex w-full items-center justify-center rounded-full bg-[var(--blue-dark)] px-5 py-2.5 text-sm font-medium text-white hover:bg-[var(--blue-dark)] transition-colors"
           >
             Return to sign in
           </Link>
@@ -87,7 +87,7 @@ export default function ForgotPasswordPage() {
               {...register("email")}
             />
             {errors.email && (
-              <p className="text-xs text-[#B36E5F]">{errors.email.message}</p>
+              <p className="text-xs text-[var(--coral)]">{errors.email.message}</p>
             )}
           </div>
 
@@ -100,11 +100,11 @@ export default function ForgotPasswordPage() {
             {loading ? "Sending..." : "Send reset link"}
           </Button>
 
-          <p className="pt-2 text-center text-xs text-[#5A6B63]">
+          <p className="pt-2 text-center text-xs text-[var(--muted)]">
             Remember your password?{" "}
             <Link
               href="/login"
-              className="font-semibold text-[#18664E] hover:underline"
+              className="font-semibold text-[var(--blue-dark)] hover:underline"
             >
               Sign in
             </Link>

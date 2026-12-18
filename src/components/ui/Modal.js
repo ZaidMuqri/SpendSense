@@ -76,7 +76,7 @@ export function Modal({
       ref={dialogRef}
       aria-labelledby={titleId}
       className={cn(
-        "m-auto w-[calc(100%-2rem)] rounded-2xl border border-[#E6E2D6] bg-white p-0 text-[#16241F] shadow-2xl open:animate-in",
+        "m-auto w-[calc(100%-2rem)] rounded-2xl border border-[var(--line)] bg-white p-0 text-[var(--ink)] shadow-2xl open:animate-in",
         maxWidth,
         className
       )}
@@ -84,18 +84,18 @@ export function Modal({
       <div className="p-6">
         <div className="flex items-start justify-between gap-4 mb-5">
           <div>
-            <h1 id={titleId} className="font-serif-display text-2xl font-normal text-[#16241F]">
+            <h1 id={titleId} className="font-serif-display text-2xl font-normal text-[var(--ink)]">
               {title}
             </h1>
             {subtitle && (
-              <p className="mt-1 text-xs text-[#5A6B63]">{subtitle}</p>
+              <p className="mt-1 text-xs text-[var(--muted)]">{subtitle}</p>
             )}
           </div>
           <button
             type="button"
             onClick={() => onClose?.()}
             aria-label="Close dialog"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-full text-[#5A6B63] hover:bg-[#F3F0E7] hover:text-[#16241F] transition-colors cursor-pointer"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-full text-[var(--muted)] hover:bg-[var(--background)] hover:text-[var(--ink)] transition-colors cursor-pointer"
           >
             <X className="h-4 w-4" />
           </button>

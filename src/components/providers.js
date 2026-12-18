@@ -18,9 +18,9 @@ export function Providers({ children }) {
           position="top-right"
           toastOptions={{
             style: {
-              background: "#FFFFFF",
-              border: "1px solid #E6E2D6",
-              color: "#16241F",
+              background: "var(--surface)",
+              border: "1px solid var(--line)",
+              color: "var(--ink)",
             },
           }}
           closeButton

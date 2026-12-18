@@ -91,7 +91,7 @@ export default function LoginPage() {
             {...register("email")}
           />
           {errors.email && (
-            <p className="text-xs text-[#B36E5F]">{errors.email.message}</p>
+            <p className="text-xs text-[var(--coral)]">{errors.email.message}</p>
           )}
         </div>
 
@@ -100,7 +100,7 @@ export default function LoginPage() {
             <Label htmlFor="password">Password</Label>
             <Link
               href="/forgot-password"
-              className="text-xs font-medium text-[#18664E] hover:underline"
+              className="text-xs font-medium text-[var(--blue-dark)] hover:underline"
             >
               Forgot password?
             </Link>
@@ -118,7 +118,7 @@ export default function LoginPage() {
               type="button"
               onClick={() => setShowPassword((v) => !v)}
               aria-label="Toggle password visibility"
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-[#6C7B74] hover:text-[#16241F] cursor-pointer"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--muted)] hover:text-[var(--ink)] cursor-pointer"
             >
               {showPassword ? (
                 <EyeOff className="h-4 w-4" />
@@ -128,14 +128,14 @@ export default function LoginPage() {
             </button>
           </div>
           {errors.password && (
-            <p className="text-xs text-[#B36E5F]">{errors.password.message}</p>
+            <p className="text-xs text-[var(--coral)]">{errors.password.message}</p>
           )}
         </div>
 
-        <label className="flex items-center gap-2 text-xs text-[#5A6B63] cursor-pointer">
+        <label className="flex items-center gap-2 text-xs text-[var(--muted)] cursor-pointer">
           <input
             type="checkbox"
-            className="h-3.5 w-3.5 rounded border-[#D4CEC0] accent-[#18664E]"
+            className="h-3.5 w-3.5 rounded border-[var(--line)] accent-[var(--blue-dark)]"
           />
           Remember me on this device
         </label>
@@ -151,11 +151,11 @@ export default function LoginPage() {
       </form>
 
       <div className="my-5 flex items-center gap-3">
-        <span className="h-px flex-1 bg-[#E6E2D6]" />
-        <span className="text-[11px] uppercase tracking-wider text-[#8E9B95]">
+        <span className="h-px flex-1 bg-[var(--line)]" />
+        <span className="text-[11px] uppercase tracking-wider text-[var(--muted)]">
           or
         </span>
-        <span className="h-px flex-1 bg-[#E6E2D6]" />
+        <span className="h-px flex-1 bg-[var(--line)]" />
       </div>
 
       <Button
@@ -187,11 +187,11 @@ export default function LoginPage() {
         Continue with Google
       </Button>
 
-      <p className="mt-6 text-center text-xs text-[#5A6B63]">
+      <p className="mt-6 text-center text-xs text-[var(--muted)]">
         Don&apos;t have an account?{" "}
         <Link
           href="/register"
-          className="font-semibold text-[#18664E] hover:underline"
+          className="font-semibold text-[var(--blue-dark)] hover:underline"
         >
           Create one
         </Link>

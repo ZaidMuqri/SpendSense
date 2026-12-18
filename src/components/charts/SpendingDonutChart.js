@@ -7,9 +7,9 @@ function DonutTooltip({ active, payload, currency }) {
   if (!active || !payload?.length) return null;
   const item = payload[0];
   return (
-    <div className="rounded-xl border border-[#E6E2D6] bg-white px-3 py-2 shadow-lg text-xs">
-      <p className="font-medium text-[#16241F]">{item.name}</p>
-      <p className="mt-0.5 font-semibold tabular-nums text-[#18664E]">
+    <div className="rounded-xl border border-[var(--line)] bg-white px-3 py-2 shadow-lg text-xs">
+      <p className="font-medium text-[var(--ink)]">{item.name}</p>
+      <p className="mt-0.5 font-semibold tabular-nums text-[var(--blue-dark)]">
         {formatCurrency(item.value, currency)}
       </p>
     </div>
@@ -23,7 +23,7 @@ export function SpendingDonutChart({
 }) {
   if (!data || data.length === 0) {
     return (
-      <div className="flex h-52 items-center justify-center rounded-xl border border-dashed border-[#E6E2D6] bg-[#FAF7F2]/60 text-xs text-[#6C7B74]">
+      <div className="flex h-52 items-center justify-center rounded-xl border border-dashed border-[var(--line)] bg-[var(--background)]/60 text-xs text-[var(--muted)]">
         No expense breakdown available yet.
       </div>
     );
@@ -57,10 +57,10 @@ export function SpendingDonutChart({
           </PieChart>
         </ResponsiveContainer>
         <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center px-4">
-          <span className="text-[10px] uppercase tracking-wider text-[#7D8A83]">
+          <span className="text-[10px] uppercase tracking-wider text-[var(--muted)]">
             Spent
           </span>
-          <span className="mt-0.5 text-sm font-semibold tabular-nums text-[#16241F] truncate max-w-[96px]">
+          <span className="mt-0.5 text-sm font-semibold tabular-nums text-[var(--ink)] truncate max-w-[96px]">
             {formatCurrency(total, currency, { decimals: 0 })}
           </span>
         </div>
@@ -74,7 +74,7 @@ export function SpendingDonutChart({
               key={item.name}
               className="flex items-center justify-between gap-2 text-xs"
             >
-              <span className="flex items-center gap-2 min-w-0 text-[#4B6057]">
+              <span className="flex items-center gap-2 min-w-0 text-[var(--muted)]">
                 <span
                   className="h-2.5 w-2.5 shrink-0 rounded-full"
                   style={{
@@ -83,9 +83,9 @@ export function SpendingDonutChart({
                 />
                 <span className="truncate">{item.name}</span>
               </span>
-              <span className="shrink-0 font-medium tabular-nums text-[#16241F]">
+              <span className="shrink-0 font-medium tabular-nums text-[var(--ink)]">
                 {formatCurrency(item.value, currency, { decimals: 0 })}
-                <span className="ml-1.5 text-[11px] text-[#7D8A83]">
+                <span className="ml-1.5 text-[11px] text-[var(--muted)]">
                   {pct}%
                 </span>
               </span>

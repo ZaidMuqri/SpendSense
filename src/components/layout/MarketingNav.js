@@ -61,24 +61,24 @@ export function MarketingNav() {
   ];
 
   return (
-    <header className="sticky top-0 z-50 border-b border-[#E6E2D6] bg-[#FAF7F2]/80 backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-[var(--line)] bg-[var(--background)]/80 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <BrandMark href="/" size="md" />
 
-        <nav aria-label="Primary" className="hidden md:flex items-center gap-1 p-1 rounded-full border border-[#E6E2D6] bg-white/50">
+        <nav aria-label="Primary" className="hidden md:flex items-center gap-1 p-1 rounded-full border border-[var(--line)] bg-white/50">
           {navLinks.map((link) => (
             <a
               key={link.id}
               href={`#${link.id}`}
               onClick={(e) => scrollToSection(e, link.id)}
               className={`relative px-4 py-1.5 text-sm font-medium transition-colors duration-200 rounded-full ${
-                activeSection === link.id ? "text-[var(--blue-dark)]" : "text-[#4B6057] hover:text-[#16241F]"
+                activeSection === link.id ? "text-[var(--blue-dark)]" : "text-[var(--muted)] hover:text-[var(--ink)]"
               }`}
             >
               {activeSection === link.id && (
                 <motion.div
                   layoutId="activeNav"
-                  className="absolute inset-0 bg-[#EFECE3] rounded-full -z-10"
+                  className="absolute inset-0 bg-[var(--line)] rounded-full -z-10"
                   transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
                 />
               )}
@@ -90,13 +90,13 @@ export function MarketingNav() {
         <div className="hidden md:flex items-center gap-3">
           <Link
             href="/login"
-            className="rounded-full px-4 py-2 text-sm font-medium text-[#16241F] hover:bg-[#EFECE3] transition-colors"
+            className="rounded-full px-4 py-2 text-sm font-medium text-[var(--ink)] hover:bg-[var(--line)] transition-colors"
           >
             Sign in
           </Link>
           <Link
             href="/register"
-            className="inline-flex items-center gap-1.5 rounded-full bg-[#18664E] px-5 py-2 text-sm font-medium text-white shadow-sm hover:bg-[#12503D] transition-colors"
+            className="inline-flex items-center gap-1.5 rounded-full bg-[var(--blue-dark)] px-5 py-2 text-sm font-medium text-white shadow-sm hover:bg-[var(--blue-dark)] transition-colors"
           >
             Get started
           </Link>
@@ -107,7 +107,7 @@ export function MarketingNav() {
           onClick={() => setOpen(true)}
           aria-label="Open menu"
           aria-expanded={open}
-          className="md:hidden inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#E6E2D6] bg-white text-[#16241F] cursor-pointer"
+          className="md:hidden inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--line)] bg-white text-[var(--ink)] cursor-pointer"
         >
           <Menu className="h-4 w-4" />
         </button>
@@ -122,15 +122,15 @@ export function MarketingNav() {
         }}
         className="spendsense-drawer md:hidden"
       >
-        <div className="flex h-[100dvh] w-[min(19rem,84vw)] flex-col justify-between bg-[#FAF7F2] border-r border-[#E6E2D6] p-5 shadow-2xl">
+        <div className="flex h-[100dvh] w-[min(19rem,84vw)] flex-col justify-between bg-[var(--background)] border-r border-[var(--line)] p-5 shadow-2xl">
           <div>
-            <div className="flex items-center justify-between pb-5 border-b border-[#E6E2D6]">
+            <div className="flex items-center justify-between pb-5 border-b border-[var(--line)]">
               <BrandMark href="/" size="md" />
               <button
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label="Close menu"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-full text-[#4B6057] hover:bg-[#EFECE3] cursor-pointer"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-full text-[var(--muted)] hover:bg-[var(--line)] cursor-pointer"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -142,7 +142,7 @@ export function MarketingNav() {
                     href={`#${item.id}`}
                     onClick={(e) => scrollToSection(e, item.id)}
                     className={`block rounded-xl px-3 py-2.5 text-sm font-medium ${
-                      activeSection === item.id ? "bg-[#EFECE3] text-[#18664E]" : "text-[#16241F] hover:bg-[#EFECE3]"
+                      activeSection === item.id ? "bg-[var(--line)] text-[var(--blue-dark)]" : "text-[var(--ink)] hover:bg-[var(--line)]"
                     }`}
                   >
                     {item.label}
@@ -152,18 +152,18 @@ export function MarketingNav() {
             </ul>
           </div>
 
-          <div className="space-y-2.5 pt-5 border-t border-[#E6E2D6]">
+          <div className="space-y-2.5 pt-5 border-t border-[var(--line)]">
             <Link
               href="/login"
               onClick={() => setOpen(false)}
-              className="flex w-full items-center justify-center rounded-full border border-[#E6E2D6] bg-white px-4 py-2.5 text-sm font-medium text-[#16241F]"
+              className="flex w-full items-center justify-center rounded-full border border-[var(--line)] bg-white px-4 py-2.5 text-sm font-medium text-[var(--ink)]"
             >
               Sign in
             </Link>
             <Link
               href="/register"
               onClick={() => setOpen(false)}
-              className="flex w-full items-center justify-center gap-1.5 rounded-full bg-[#18664E] px-4 py-2.5 text-sm font-medium text-white"
+              className="flex w-full items-center justify-center gap-1.5 rounded-full bg-[var(--blue-dark)] px-4 py-2.5 text-sm font-medium text-white"
             >
               Get started <ArrowRight className="h-4 w-4" />
             </Link>

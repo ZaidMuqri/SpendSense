@@ -57,10 +57,10 @@ export default function DashboardLayout({ children }) {
 
   if (!initialized || loading || !user) {
     return (
-      <div className="flex min-h-dvh items-center justify-center bg-[#FAF7F2]">
+      <div className="flex min-h-dvh items-center justify-center bg-[var(--background)]">
         <div className="flex flex-col items-center gap-3">
-          <div className="h-9 w-9 animate-spin rounded-full border-2 border-[#18664E] border-t-transparent" />
-          <p className="text-xs font-medium text-[#5A6B63]">
+          <div className="h-9 w-9 animate-spin rounded-full border-2 border-[var(--blue-dark)] border-t-transparent" />
+          <p className="text-xs font-medium text-[var(--muted)]">
             Preparing your workspace...
           </p>
         </div>
@@ -74,7 +74,7 @@ export default function DashboardLayout({ children }) {
   };
 
   return (
-    <div className="min-h-dvh bg-[#FAF7F2] text-[#16241F]">
+    <div className="min-h-dvh bg-[var(--background)] text-[var(--ink)]">
       {/* Fixed Sidebar */}
       <Sidebar
         user={user}

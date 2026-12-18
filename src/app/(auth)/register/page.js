@@ -99,7 +99,7 @@ export default function RegisterPage() {
             {...register("fullName")}
           />
           {errors.fullName && (
-            <p className="text-xs text-[#B36E5F]">{errors.fullName.message}</p>
+            <p className="text-xs text-[var(--coral)]">{errors.fullName.message}</p>
           )}
         </div>
 
@@ -113,7 +113,7 @@ export default function RegisterPage() {
             {...register("email")}
           />
           {errors.email && (
-            <p className="text-xs text-[#B36E5F]">{errors.email.message}</p>
+            <p className="text-xs text-[var(--coral)]">{errors.email.message}</p>
           )}
         </div>
 
@@ -132,7 +132,7 @@ export default function RegisterPage() {
               type="button"
               onClick={() => setShowPassword((v) => !v)}
               aria-label="Toggle password visibility"
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-[#6C7B74] hover:text-[#16241F] cursor-pointer"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--muted)] hover:text-[var(--ink)] cursor-pointer"
             >
               {showPassword ? (
                 <EyeOff className="h-4 w-4" />
@@ -142,7 +142,7 @@ export default function RegisterPage() {
             </button>
           </div>
           {errors.password && (
-            <p className="text-xs text-[#B36E5F]">{errors.password.message}</p>
+            <p className="text-xs text-[var(--coral)]">{errors.password.message}</p>
           )}
         </div>
 
@@ -161,7 +161,7 @@ export default function RegisterPage() {
               type="button"
               onClick={() => setShowConfirmPassword((v) => !v)}
               aria-label="Toggle confirm password visibility"
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-[#6C7B74] hover:text-[#16241F] cursor-pointer"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--muted)] hover:text-[var(--ink)] cursor-pointer"
             >
               {showConfirmPassword ? (
                 <EyeOff className="h-4 w-4" />
@@ -171,7 +171,7 @@ export default function RegisterPage() {
             </button>
           </div>
           {errors.confirmPassword && (
-            <p className="text-xs text-[#B36E5F]">
+            <p className="text-xs text-[var(--coral)]">
               {errors.confirmPassword.message}
             </p>
           )}
@@ -188,11 +188,11 @@ export default function RegisterPage() {
       </form>
 
       <div className="my-5 flex items-center gap-3">
-        <span className="h-px flex-1 bg-[#E6E2D6]" />
-        <span className="text-[11px] uppercase tracking-wider text-[#8E9B95]">
+        <span className="h-px flex-1 bg-[var(--line)]" />
+        <span className="text-[11px] uppercase tracking-wider text-[var(--muted)]">
           or
         </span>
-        <span className="h-px flex-1 bg-[#E6E2D6]" />
+        <span className="h-px flex-1 bg-[var(--line)]" />
       </div>
 
       <Button
@@ -224,11 +224,11 @@ export default function RegisterPage() {
         Continue with Google
       </Button>
 
-      <p className="mt-6 text-center text-xs text-[#5A6B63]">
+      <p className="mt-6 text-center text-xs text-[var(--muted)]">
         Already have an account?{" "}
         <Link
           href="/login"
-          className="font-semibold text-[#18664E] hover:underline"
+          className="font-semibold text-[var(--blue-dark)] hover:underline"
         >
           Sign in
         </Link>

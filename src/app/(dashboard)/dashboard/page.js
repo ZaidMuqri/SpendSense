@@ -245,12 +245,12 @@ export default function DashboardPage() {
   if (loadError && transactions.length === 0 && budgets.length === 0 && goals.length === 0) {
     return (
       <div className="mx-auto max-w-xl py-16 text-center">
-        <div className="rounded-3xl border border-[#E6D4CF] bg-[#FBF1EF] p-8">
-          <AlertCircle className="mx-auto h-10 w-10 text-[#B36E5F]" />
-          <h2 className="mt-4 font-serif-display text-2xl text-[#16241F]">
+        <div className="rounded-3xl border border-[var(--sand)] bg-[var(--background)] p-8">
+          <AlertCircle className="mx-auto h-10 w-10 text-[var(--coral)]" />
+          <h2 className="mt-4 font-serif-display text-2xl text-[var(--ink)]">
             Unable to load your dashboard
           </h2>
-          <p className="mt-2 text-sm text-[#5A6B63]">{loadError}</p>
+          <p className="mt-2 text-sm text-[var(--muted)]">{loadError}</p>
           <Button className="mt-6" onClick={loadData}>
             <RefreshCw className="h-4 w-4" />
             Try again
@@ -284,16 +284,16 @@ export default function DashboardPage() {
   return (
     <div className="space-y-6">
       {/* Greeting Banner */}
-      <section className="relative overflow-hidden rounded-2xl border border-[#E6E2D6] bg-gradient-to-r from-[#EAF1EC] via-[#F5F2E9] to-[#EDE4D0] p-6 sm:p-8">
+      <section className="relative overflow-hidden rounded-2xl border border-[var(--line)] bg-gradient-to-r from-[var(--background)] via-[var(--background)] to-[var(--sand)] p-6 sm:p-8">
         <div className="relative z-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
-            <p className="text-[11px] font-semibold tracking-[0.14em] text-[#3D876E]">
+            <p className="text-[11px] font-semibold tracking-[0.14em] text-[var(--blue-dark)]">
               {todayLabel}
             </p>
-            <h2 className="mt-1.5 font-serif-display text-3xl sm:text-4xl font-normal text-[#16241F]">
+            <h2 className="mt-1.5 font-serif-display text-3xl sm:text-4xl font-normal text-[var(--ink)]">
               {getGreeting()}, {firstName}.
             </h2>
-            <p className="mt-1.5 text-sm text-[#4B6057]">
+            <p className="mt-1.5 text-sm text-[var(--muted)]">
               Here is a calm view of your balances, cash flow, and goals over
               the last 6 months.
             </p>
@@ -301,7 +301,7 @@ export default function DashboardPage() {
           <button
             type="button"
             onClick={loadData}
-            className="inline-flex items-center gap-1.5 self-start sm:self-auto rounded-full border border-[#DCD6C6] bg-white/80 px-3.5 py-1.5 text-xs font-medium text-[#4B6057] hover:bg-white hover:text-[#16241F] transition-colors cursor-pointer backdrop-blur-sm"
+            className="inline-flex items-center gap-1.5 self-start sm:self-auto rounded-full border border-[var(--line)] bg-white/80 px-3.5 py-1.5 text-xs font-medium text-[var(--muted)] hover:bg-white hover:text-[var(--ink)] transition-colors cursor-pointer backdrop-blur-sm"
           >
             <RefreshCw className="h-3.5 w-3.5" />
             Refresh
@@ -313,7 +313,7 @@ export default function DashboardPage() {
           className="pointer-events-none hidden sm:block absolute right-10 top-1/2 -translate-y-1/2 h-28 w-28 rounded-full opacity-95"
           style={{
             background:
-              "radial-gradient(circle at 35% 30%, #FFFDF8 0%, #ECE1C8 45%, #CCB88F 82%, #B49D72 100%)",
+              "radial-gradient(circle at 35% 30%, var(--surface) 0%, var(--sand) 45%, var(--sand) 82%, var(--sand) 100%)",
             boxShadow:
               "inset -8px -12px 24px rgba(130, 108, 68, 0.24), 0 12px 28px -12px rgba(130, 108, 68, 0.25)",
           }}
@@ -325,27 +325,27 @@ export default function DashboardPage() {
         <Card>
           <CardContent className="p-5 sm:p-6">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-medium text-[#5A6B63]">
+              <span className="text-xs font-medium text-[var(--muted)]">
                 Net Balance
               </span>
-              <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[#F6F3EA] text-[#18664E]">
+              <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[var(--background)] text-[var(--blue-dark)]">
                 <Wallet className="h-4 w-4" />
               </span>
             </div>
-            <p className="mt-3 text-2xl sm:text-3xl font-semibold tabular-nums text-[#16241F]">
+            <p className="mt-3 text-2xl sm:text-3xl font-semibold tabular-nums text-[var(--ink)]">
               {formatCurrency(summary.net, currency)}
             </p>
             <div className="mt-2.5 flex items-center gap-2 text-xs">
               <span
                 className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-medium ${
                   summary.net >= 0
-                    ? "bg-[#E6F0EC] text-[#18664E]"
-                    : "bg-[#FBF1EF] text-[#B36E5F]"
+                    ? "bg-[var(--background)] text-[var(--blue-dark)]"
+                    : "bg-[var(--background)] text-[var(--coral)]"
                 }`}
               >
                 {summary.savingsRate}% savings rate
               </span>
-              <span className="text-[#7D8A83]">
+              <span className="text-[var(--muted)]">
                 {summary.transactionCount} entries
               </span>
             </div>
@@ -355,18 +355,18 @@ export default function DashboardPage() {
         <Card>
           <CardContent className="p-5 sm:p-6">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-medium text-[#5A6B63]">
+              <span className="text-xs font-medium text-[var(--muted)]">
                 Total Income
               </span>
-              <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[#E6F0EC] text-[#18664E]">
+              <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[var(--background)] text-[var(--blue-dark)]">
                 <TrendingUp className="h-4 w-4" />
               </span>
             </div>
-            <p className="mt-3 text-2xl sm:text-3xl font-semibold tabular-nums text-[#16241F]">
+            <p className="mt-3 text-2xl sm:text-3xl font-semibold tabular-nums text-[var(--ink)]">
               {formatCurrency(summary.income, currency)}
             </p>
             <div className="mt-2.5 flex items-center gap-2 text-xs">
-              <span className="inline-flex items-center gap-1 rounded-full bg-[#E6F0EC] px-2.5 py-0.5 font-medium text-[#18664E]">
+              <span className="inline-flex items-center gap-1 rounded-full bg-[var(--background)] px-2.5 py-0.5 font-medium text-[var(--blue-dark)]">
                 <ArrowUpRight className="h-3 w-3" />
                 {summary.incomeCount} income{summary.incomeCount === 1 ? "" : "s"}
               </span>
@@ -377,18 +377,18 @@ export default function DashboardPage() {
         <Card>
           <CardContent className="p-5 sm:p-6">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-medium text-[#5A6B63]">
+              <span className="text-xs font-medium text-[var(--muted)]">
                 Total Expenses
               </span>
-              <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[#FBF1EF] text-[#B36E5F]">
+              <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[var(--background)] text-[var(--coral)]">
                 <TrendingDown className="h-4 w-4" />
               </span>
             </div>
-            <p className="mt-3 text-2xl sm:text-3xl font-semibold tabular-nums text-[#16241F]">
+            <p className="mt-3 text-2xl sm:text-3xl font-semibold tabular-nums text-[var(--ink)]">
               {formatCurrency(summary.expenses, currency)}
             </p>
             <div className="mt-2.5 flex items-center gap-2 text-xs">
-              <span className="inline-flex items-center gap-1 rounded-full bg-[#FBF1EF] px-2.5 py-0.5 font-medium text-[#B36E5F]">
+              <span className="inline-flex items-center gap-1 rounded-full bg-[var(--background)] px-2.5 py-0.5 font-medium text-[var(--coral)]">
                 <ArrowDownRight className="h-3 w-3" />
                 {summary.expenseCount} expense{summary.expenseCount === 1 ? "" : "s"}
               </span>
@@ -403,17 +403,17 @@ export default function DashboardPage() {
           <CardHeader className="flex flex-row items-center justify-between space-y-0">
             <div>
               <CardTitle>Cash flow</CardTitle>
-              <p className="mt-0.5 text-xs text-[#6C7B74]">
+              <p className="mt-0.5 text-xs text-[var(--muted)]">
                 Income vs expenses across recent months
               </p>
             </div>
-            <div className="flex items-center gap-4 text-xs text-[#5A6B63]">
+            <div className="flex items-center gap-4 text-xs text-[var(--muted)]">
               <span className="inline-flex items-center gap-1.5">
-                <span className="h-2.5 w-2.5 rounded-full bg-[#18664E]" />
+                <span className="h-2.5 w-2.5 rounded-full bg-[var(--blue-dark)]" />
                 Income
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <span className="h-2.5 w-2.5 rounded-full bg-[#B36E5F]" />
+                <span className="h-2.5 w-2.5 rounded-full bg-[var(--coral)]" />
                 Expenses
               </span>
             </div>
@@ -427,13 +427,13 @@ export default function DashboardPage() {
           <CardHeader className="flex flex-row items-center justify-between space-y-0">
             <div>
               <CardTitle>Spending breakdown</CardTitle>
-              <p className="mt-0.5 text-xs text-[#6C7B74]">
+              <p className="mt-0.5 text-xs text-[var(--muted)]">
                 Top expense categories
               </p>
             </div>
             <Link
               href="/analytics"
-              className="text-xs font-medium text-[#18664E] hover:underline"
+              className="text-xs font-medium text-[var(--blue-dark)] hover:underline"
             >
               Details
             </Link>
@@ -454,24 +454,24 @@ export default function DashboardPage() {
           <CardHeader className="flex flex-row items-center justify-between space-y-0">
             <div>
               <CardTitle>Recent transactions</CardTitle>
-              <p className="mt-0.5 text-xs text-[#6C7B74]">
+              <p className="mt-0.5 text-xs text-[var(--muted)]">
                 Latest recorded activity
               </p>
             </div>
             <Link
               href="/transactions"
-              className="text-xs font-medium text-[#18664E] hover:underline"
+              className="text-xs font-medium text-[var(--blue-dark)] hover:underline"
             >
               View all →
             </Link>
           </CardHeader>
           <CardContent>
             {transactions.length === 0 ? (
-              <p className="py-8 text-center text-xs text-[#6C7B74]">
+              <p className="py-8 text-center text-xs text-[var(--muted)]">
                 No transactions recorded yet.
               </p>
             ) : (
-              <div className="divide-y divide-[#EFECE3]">
+              <div className="divide-y divide-[var(--line)]">
                 {transactions.slice(0, 5).map((tx) => (
                   <div
                     key={tx.id}
@@ -481,8 +481,8 @@ export default function DashboardPage() {
                       <div
                         className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${
                           tx.type === "income"
-                            ? "bg-[#E6F0EC] text-[#18664E]"
-                            : "bg-[#F6F3EA] text-[#4B6057]"
+                            ? "bg-[var(--background)] text-[var(--blue-dark)]"
+                            : "bg-[var(--background)] text-[var(--muted)]"
                         }`}
                       >
                         {tx.type === "income" ? (
@@ -492,10 +492,10 @@ export default function DashboardPage() {
                         )}
                       </div>
                       <div className="min-w-0">
-                        <p className="truncate text-sm font-medium text-[#16241F]">
+                        <p className="truncate text-sm font-medium text-[var(--ink)]">
                           {tx.description}
                         </p>
-                        <p className="truncate text-xs text-[#6C7B74]">
+                        <p className="truncate text-xs text-[var(--muted)]">
                           {tx.category} · {formatDate(tx.date)}
                         </p>
                       </div>
@@ -503,8 +503,8 @@ export default function DashboardPage() {
                     <p
                       className={`shrink-0 text-sm font-semibold tabular-nums ${
                         tx.type === "income"
-                          ? "text-[#18664E]"
-                          : "text-[#B36E5F]"
+                          ? "text-[var(--blue-dark)]"
+                          : "text-[var(--coral)]"
                       }`}
                     >
                       {tx.type === "income" ? "+" : "-"}
@@ -521,13 +521,13 @@ export default function DashboardPage() {
           <CardHeader className="flex flex-row items-center justify-between space-y-0">
             <div>
               <CardTitle>Monthly budgets</CardTitle>
-              <p className="mt-0.5 text-xs text-[#6C7B74]">
+              <p className="mt-0.5 text-xs text-[var(--muted)]">
                 Current month utilization
               </p>
             </div>
             <Link
               href="/budgets"
-              className="text-xs font-medium text-[#18664E] hover:underline"
+              className="text-xs font-medium text-[var(--blue-dark)] hover:underline"
             >
               Manage →
             </Link>
@@ -535,12 +535,12 @@ export default function DashboardPage() {
           <CardContent>
             {budgets.length === 0 ? (
               <div className="py-8 text-center">
-                <p className="text-xs text-[#6C7B74]">
+                <p className="text-xs text-[var(--muted)]">
                   No budgets set up yet.
                 </p>
                 <Link
                   href="/budgets"
-                  className="mt-2 inline-block text-xs font-medium text-[#18664E] hover:underline"
+                  className="mt-2 inline-block text-xs font-medium text-[var(--blue-dark)] hover:underline"
                 >
                   Create your first budget →
                 </Link>
@@ -554,17 +554,17 @@ export default function DashboardPage() {
                     limitAmt > 0 ? Math.round((spent / limitAmt) * 100) : 0;
                   const barColor =
                     pct > 90
-                      ? "bg-[#B36E5F]"
+                      ? "bg-[var(--coral)]"
                       : pct > 70
-                      ? "bg-[#C29752]"
-                      : "bg-[#3D876E]";
+                      ? "bg-[var(--sand)]"
+                      : "bg-[var(--blue-dark)]";
                   return (
                     <div key={budget.id} className="space-y-1.5">
                       <div className="flex items-center justify-between text-xs">
-                        <span className="font-medium text-[#16241F]">
+                        <span className="font-medium text-[var(--ink)]">
                           {budget.name || budget.category}
                         </span>
-                        <span className="tabular-nums text-[#5A6B63]">
+                        <span className="tabular-nums text-[var(--muted)]">
                           {formatCurrency(spent, budget.currency || currency, {
                             decimals: 0,
                           })}{" "}
@@ -576,7 +576,7 @@ export default function DashboardPage() {
                           )}
                         </span>
                       </div>
-                      <div className="h-2 w-full rounded-full bg-[#F3F0E7]">
+                      <div className="h-2 w-full rounded-full bg-[var(--background)]">
                         <div
                           className={`h-2 rounded-full transition-all duration-500 ${barColor}`}
                           style={{ width: `${Math.min(pct, 100)}%` }}
@@ -597,13 +597,13 @@ export default function DashboardPage() {
           <CardHeader className="flex flex-row items-center justify-between space-y-0">
             <div>
               <CardTitle>Savings goals</CardTitle>
-              <p className="mt-0.5 text-xs text-[#6C7B74]">
+              <p className="mt-0.5 text-xs text-[var(--muted)]">
                 Progress toward your milestones
               </p>
             </div>
             <Link
               href="/goals"
-              className="text-xs font-medium text-[#18664E] hover:underline"
+              className="text-xs font-medium text-[var(--blue-dark)] hover:underline"
             >
               View all →
             </Link>
@@ -611,12 +611,12 @@ export default function DashboardPage() {
           <CardContent>
             {goals.length === 0 ? (
               <div className="py-8 text-center">
-                <p className="text-xs text-[#6C7B74]">
+                <p className="text-xs text-[var(--muted)]">
                   No savings goals created yet.
                 </p>
                 <Link
                   href="/goals"
-                  className="mt-2 inline-block text-xs font-medium text-[#18664E] hover:underline"
+                  className="mt-2 inline-block text-xs font-medium text-[var(--blue-dark)] hover:underline"
                 >
                   Set a savings goal →
                 </Link>
@@ -631,28 +631,28 @@ export default function DashboardPage() {
                   return (
                     <div
                       key={goal.id}
-                      className="rounded-xl border border-[#E6E2D6] bg-[#FAF7F2]/70 p-4"
+                      className="rounded-xl border border-[var(--line)] bg-[var(--background)]/70 p-4"
                     >
                       <div className="flex items-start justify-between gap-2">
                         <div className="flex items-center gap-2 min-w-0">
-                          <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#E6F0EC] text-[#18664E]">
+                          <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[var(--background)] text-[var(--blue-dark)]">
                             <Target className="h-3.5 w-3.5" />
                           </span>
-                          <p className="truncate text-xs font-semibold text-[#16241F]">
+                          <p className="truncate text-xs font-semibold text-[var(--ink)]">
                             {goal.name}
                           </p>
                         </div>
-                        <span className="shrink-0 rounded-full bg-white px-2 py-0.5 text-[11px] font-medium tabular-nums text-[#18664E] border border-[#E6E2D6]">
+                        <span className="shrink-0 rounded-full bg-white px-2 py-0.5 text-[11px] font-medium tabular-nums text-[var(--blue-dark)] border border-[var(--line)]">
                           {pct}%
                         </span>
                       </div>
-                      <div className="mt-3 h-1.5 w-full rounded-full bg-[#E6E2D6]">
+                      <div className="mt-3 h-1.5 w-full rounded-full bg-[var(--line)]">
                         <div
-                          className="h-1.5 rounded-full bg-[#18664E] transition-all duration-500"
+                          className="h-1.5 rounded-full bg-[var(--blue-dark)] transition-all duration-500"
                           style={{ width: `${Math.min(pct, 100)}%` }}
                         />
                       </div>
-                      <p className="mt-2 text-[11px] tabular-nums text-[#5A6B63]">
+                      <p className="mt-2 text-[11px] tabular-nums text-[var(--muted)]">
                         {formatCurrency(current, currency, { decimals: 0 })} of{" "}
                         {formatCurrency(target, currency, { decimals: 0 })}
                       </p>
@@ -664,29 +664,29 @@ export default function DashboardPage() {
           </CardContent>
         </Card>
 
-        <div className="lg:col-span-5 flex flex-col justify-between rounded-2xl border border-[#E4DFD3] bg-gradient-to-br from-[#F5EFE3] to-[#ECE4D2] p-6">
+        <div className="lg:col-span-5 flex flex-col justify-between rounded-2xl border border-[var(--sand)] bg-[var(--background)] p-6">
           <div>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/80 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#A38B65]">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/80 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-[var(--sand)]">
               <Sparkles className="h-3.5 w-3.5" />
               SpendSense insight
             </span>
-            <h3 className="mt-4 font-serif-display text-2xl font-normal text-[#16241F]">
+            <h3 className="mt-4 font-serif-display text-2xl font-normal text-[var(--ink)]">
               {smartInsight.title}
             </h3>
-            <p className="mt-2 text-sm leading-relaxed text-[#4B6057]">
+            <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">
               {smartInsight.body}
             </p>
           </div>
-          <div className="mt-6 flex items-center justify-between pt-4 border-t border-[#DED6C4]">
+          <div className="mt-6 flex items-center justify-between pt-4 border-t border-[var(--sand)]">
             <Link
               href="/insights"
-              className="text-xs font-semibold text-[#18664E] hover:underline"
+              className="text-xs font-semibold text-[var(--blue-dark)] hover:underline"
             >
               Explore insights →
             </Link>
             <Link
               href="/assistant"
-              className="text-xs font-medium text-[#5A6B63] hover:text-[#16241F]"
+              className="text-xs font-medium text-[var(--muted)] hover:text-[var(--ink)]"
             >
               Ask assistant
             </Link>
@@ -700,15 +700,15 @@ export default function DashboardPage() {
 function DashboardSkeleton() {
   return (
     <div className="space-y-6 animate-pulse">
-      <div className="h-36 rounded-2xl bg-[#EFECE3]" />
+      <div className="h-36 rounded-2xl bg-[var(--line)]" />
       <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
         {[1, 2, 3].map((i) => (
-          <div key={i} className="h-32 rounded-2xl bg-white border border-[#E6E2D6]" />
+          <div key={i} className="h-32 rounded-2xl bg-white border border-[var(--line)]" />
         ))}
       </div>
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-        <div className="lg:col-span-7 h-72 rounded-2xl bg-white border border-[#E6E2D6]" />
-        <div className="lg:col-span-5 h-72 rounded-2xl bg-white border border-[#E6E2D6]" />
+        <div className="lg:col-span-7 h-72 rounded-2xl bg-white border border-[var(--line)]" />
+        <div className="lg:col-span-5 h-72 rounded-2xl bg-white border border-[var(--line)]" />
       </div>
     </div>
   );
@@ -717,17 +717,17 @@ function DashboardSkeleton() {
 function EmptyDashboard({ firstName }) {
   return (
     <div className="mx-auto max-w-2xl py-12 text-center">
-      <div className="rounded-3xl border border-[#E6E2D6] bg-gradient-to-b from-[#F4F1E8] to-white p-8 sm:p-12 shadow-sm">
-        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#E6F0EC] text-[#18664E]">
+      <div className="rounded-3xl border border-[var(--line)] bg-gradient-to-b from-[var(--background)] to-white p-8 sm:p-12 shadow-sm">
+        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--background)] text-[var(--blue-dark)]">
           <Wallet className="h-7 w-7" />
         </div>
-        <p className="mt-5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#3D876E]">
+        <p className="mt-5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--blue-dark)]">
           Welcome to SpendSense
         </p>
-        <h2 className="mt-2 font-serif-display text-3xl sm:text-4xl font-normal text-[#16241F]">
+        <h2 className="mt-2 font-serif-display text-3xl sm:text-4xl font-normal text-[var(--ink)]">
           Ready when you are, {firstName}.
         </h2>
-        <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-[#5A6B63]">
+        <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-[var(--muted)]">
           Add your first income or expense, or set a monthly budget to see your
           cash flow and category breakdown come to life.
         </p>
@@ -743,7 +743,7 @@ function EmptyDashboard({ firstName }) {
           </Button>
           <Link
             href="/budgets"
-            className="inline-flex h-11 items-center justify-center rounded-full border border-[#E6E2D6] bg-white px-6 text-sm font-medium text-[#16241F] hover:bg-[#F6F3EA] transition-colors"
+            className="inline-flex h-11 items-center justify-center rounded-full border border-[var(--line)] bg-white px-6 text-sm font-medium text-[var(--ink)] hover:bg-[var(--background)] transition-colors"
           >
             Create a budget
           </Link>
