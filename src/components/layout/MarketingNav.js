@@ -2,12 +2,38 @@
 
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
+import { motion, useScroll, useSpring } from "framer-motion";
 import { Menu, X, ArrowRight } from "lucide-react";
 import { BrandMark } from "@/components/ui/BrandMark";
 
 export function MarketingNav() {
   const [open, setOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("");
   const dialogRef = useRef(null);
+
+  useEffect(() => {
+    const sections = ["features", "preview", "security"];
+    const observerOptions = {
+      root: null,
+      rootMargin: "-40% 0px -40% 0px",
+      threshold: 0,
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          setActiveSection(entry.target.id);
+        }
+      });
+    }, observerOptions);
+
+    sections.forEach((id) => {
+      const element = document.getElementById(id);
+      if (element) observer.observe(element);
+    });
+
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -19,41 +45,46 @@ export function MarketingNav() {
     }
   }, [open]);
 
-  useEffect(() => {
-    const dialog = dialogRef.current;
-    if (!dialog) return;
-    const handleCancel = (e) => {
-      e.preventDefault();
+  const scrollToSection = (e, id) => {
+    e.preventDefault();
+    const element = document.getElementById(id);
+    if (element) {
+      element.scrollIntoView({ behavior: "smooth" });
       setOpen(false);
-    };
-    dialog.addEventListener("cancel", handleCancel);
-    return () => dialog.removeEventListener("cancel", handleCancel);
-  }, []);
+    }
+  };
+
+  const navLinks = [
+    { label: "Features", id: "features" },
+    { label: "Overview", id: "preview" },
+    { label: "Security", id: "security" },
+  ];
 
   return (
-    <header className="sticky top-0 z-30 border-b border-[#E6E2D6] bg-[#FAF7F2]/90 backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-[#E6E2D6] bg-[#FAF7F2]/80 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <BrandMark href="/" size="md" />
 
-        <nav aria-label="Primary" className="hidden md:flex items-center gap-8">
-          <a
-            href="#features"
-            className="text-sm font-medium text-[#4B6057] hover:text-[#16241F] transition-colors"
-          >
-            Features
-          </a>
-          <a
-            href="#preview"
-            className="text-sm font-medium text-[#4B6057] hover:text-[#16241F] transition-colors"
-          >
-            Overview
-          </a>
-          <a
-            href="#security"
-            className="text-sm font-medium text-[#4B6057] hover:text-[#16241F] transition-colors"
-          >
-            Security
-          </a>
+        <nav aria-label="Primary" className="hidden md:flex items-center gap-1 p-1 rounded-full border border-[#E6E2D6] bg-white/50">
+          {navLinks.map((link) => (
+            <a
+              key={link.id}
+              href={`#${link.id}`}
+              onClick={(e) => scrollToSection(e, link.id)}
+              className={`relative px-4 py-1.5 text-sm font-medium transition-colors duration-200 rounded-full ${
+                activeSection === link.id ? "text-[var(--blue-dark)]" : "text-[#4B6057] hover:text-[#16241F]"
+              }`}
+            >
+              {activeSection === link.id && (
+                <motion.div
+                  layoutId="activeNav"
+                  className="absolute inset-0 bg-[#EFECE3] rounded-full -z-10"
+                  transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
+                />
+              )}
+              {link.label}
+            </a>
+          ))}
         </nav>
 
         <div className="hidden md:flex items-center gap-3">
@@ -105,16 +136,14 @@ export function MarketingNav() {
               </button>
             </div>
             <ul className="mt-5 space-y-1">
-              {[
-                { label: "Features", href: "#features" },
-                { label: "Overview", href: "#preview" },
-                { label: "Security", href: "#security" },
-              ].map((item) => (
-                <li key={item.href}>
+              {navLinks.map((item) => (
+                <li key={item.id}>
                   <a
-                    href={item.href}
-                    onClick={() => setOpen(false)}
-                    className="block rounded-xl px-3 py-2.5 text-sm font-medium text-[#16241F] hover:bg-[#EFECE3]"
+                    href={`#${item.id}`}
+                    onClick={(e) => scrollToSection(e, item.id)}
+                    className={`block rounded-xl px-3 py-2.5 text-sm font-medium ${
+                      activeSection === item.id ? "bg-[#EFECE3] text-[#18664E]" : "text-[#16241F] hover:bg-[#EFECE3]"
+                    }`}
                   >
                     {item.label}
                   </a>
@@ -144,4 +173,3 @@ export function MarketingNav() {
     </header>
   );
 }
-
