@@ -70,14 +70,6 @@ export const GOAL_STATUSES = ["active", "completed", "paused"];
 
 export const NAVIGATION = [
   { label: "Dashboard", href: "/dashboard", icon: "LayoutDashboard", group: "OVERVIEW" },
-  { label: "Transactions", href: "/transactions", icon: "List", group: "MONEY MANAGEMENT" },
-  { label: "Budgets", href: "/budgets", icon: "CreditCard", group: "MONEY MANAGEMENT" },
-  { label: "Savings Goals", href: "/goals", icon: "PiggyBank", group: "MONEY MANAGEMENT" },
-  { label: "Analytics", href: "/analytics", icon: "BarChart", group: "ANALYSIS" },
-  { label: "Reports", href: "/reports", icon: "FileText", group: "ANALYSIS" },
-  { label: "AI Insights", href: "/insights", icon: "Sparkles", group: "ANALYSIS" },
-  { label: "AI Assistant", href: "/assistant", icon: "Bot", group: "ANALYSIS" },
-  { label: "Settings", href: "/settings", icon: "Settings", group: "ACCOUNT" },
   { label: "Profile", href: "/settings/profile", icon: "User", group: "ACCOUNT" },
 ];
 
